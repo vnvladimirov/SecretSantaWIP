@@ -1,0 +1,305 @@
+.santa-auth-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 0 3rem;
+}
+
+.santa-auth-card {
+    width: 100%;
+    max-width: 460px;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+
+    background-color: var(--santa-surface);
+    border: 1px solid var(--santa-border);
+    border-radius: 24px;
+
+    box-shadow: 0 12px 40px
+        rgba(var(--santa-shadow-rgb), 0.08);
+}
+
+.santa-auth-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.santa-auth-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 72px;
+    height: 72px;
+    margin-bottom: 1.25rem;
+
+    background-color: var(--santa-green-soft);
+    color: var(--santa-green-dark);
+    border-radius: 22px;
+    font-size: 2rem;
+}
+
+.santa-auth-title {
+    margin-bottom: 0.5rem;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+}
+
+.santa-auth-description {
+    color: var(--santa-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+.santa-auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.santa-auth-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.santa-auth-field label {
+    color: var(--santa-text);
+    font-size: 0.9rem;
+    font-weight: 650;
+}
+
+.santa-auth-field .form-control {
+    min-height: 48px;
+}
+
+.santa-auth-submit {
+    width: 100%;
+    min-height: 48px;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.santa-auth-divider {
+    margin: 1.5rem 0;
+    border: 0;
+    border-top: 1px solid var(--santa-border);
+    opacity: 1;
+}
+
+.santa-auth-footer {
+    text-align: center;
+    color: var(--santa-muted);
+    font-size: 0.9rem;
+}
+
+.santa-auth-footer a {
+    font-weight: 700;
+}
+
+@media (max-width: 575.98px) {
+    .santa-auth-page {
+        padding: 0.5rem 0 2rem;
+    }
+
+    .santa-auth-card {
+        border-radius: 20px;
+    }
+
+    .santa-auth-title {
+        font-size: 1.75rem;
+    }
+}
+
+
+/* Authentication options */
+
+.santa-auth-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+}
+
+.santa-auth-options .form-check {
+    margin-bottom: 0;
+}
+
+.santa-auth-options .form-check-label {
+    color: var(--santa-muted);
+    cursor: pointer;
+}
+
+.santa-auth-options a {
+    color: var(--santa-green-dark);
+    font-weight: 600;
+}
+
+/* Remember me checkbox */
+
+.santa-auth-page .form-check-input {
+    background-color: var(--santa-surface);
+    border-color: var(--santa-input-border);
+    cursor: pointer;
+}
+
+.santa-auth-page .form-check-input:checked {
+    background-color: var(--santa-green-dark);
+    border-color: var(--santa-green-dark);
+}
+
+.santa-auth-page .form-check-input:focus {
+    border-color: var(--santa-green);
+    box-shadow: 0 0 0 0.2rem
+        rgba(var(--santa-green-rgb), 0.15);
+}
+
+:root[data-mode="dark"]
+.santa-auth-page .form-check-input:checked {
+    background-color: var(--santa-navbar-start);
+    border-color: var(--santa-green);
+}
+
+/* Authentication buttons */
+
+.santa-auth-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+}
+
+.santa-auth-page .btn-success {
+    --bs-btn-bg: var(--santa-green-dark);
+    --bs-btn-border-color: var(--santa-green-dark);
+    --bs-btn-hover-bg: var(--santa-green-dark);
+    --bs-btn-hover-border-color: var(--santa-green-dark);
+}
+
+.santa-auth-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+
+    width: 100%;
+    min-height: 46px;
+
+    --bs-btn-color: var(--santa-green-dark);
+    --bs-btn-border-color: var(--santa-green-dark);
+
+    --bs-btn-hover-color: var(--santa-green-dark);
+    --bs-btn-hover-bg: var(--santa-green-soft);
+    --bs-btn-hover-border-color: var(--santa-green-dark);
+
+    --bs-btn-active-color: var(--santa-green-dark);
+    --bs-btn-active-bg: var(--santa-green-soft);
+    --bs-btn-active-border-color: var(--santa-green-dark);
+}
+
+/* Email confirmation link */
+
+.santa-auth-resend {
+    display: block;
+    margin-top: 1.25rem;
+    color: var(--santa-muted);
+    font-size: 0.8rem;
+}
+
+/* Validation messages */
+
+.santa-auth-form .text-danger {
+    font-size: 0.85rem;
+}
+
+.santa-auth-form .validation-summary-valid,
+.santa-auth-form .field-validation-valid {
+    display: none;
+}
+
+.santa-auth-form .validation-summary-errors {
+    padding: 0.85rem 1rem;
+    background-color: var(--santa-danger-soft);
+    border: 1px solid var(--santa-danger-border);
+    border-radius: 12px;
+}
+
+.santa-auth-form .validation-summary-errors ul {
+    margin-bottom: 0;
+    padding-left: 1.25rem;
+}
+
+.santa-auth-form .input-validation-error {
+    border-color: var(--santa-danger);
+}
+
+.santa-auth-form .input-validation-error:focus {
+    border-color: var(--santa-danger);
+    box-shadow: 0 0 0 0.2rem
+        rgba(var(--santa-danger-rgb), 0.15);
+}
+
+.santa-password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.santa-password-wrapper .form-control {
+    padding-right: 3.25rem;
+}
+
+.santa-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 0.4rem;
+    transform: translateY(-50%);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+    padding: 0;
+
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+
+    color: var(--santa-muted);
+    font-size: 1.15rem;
+    cursor: pointer;
+
+    transition: color 0.2s ease,
+                background-color 0.2s ease;
+}
+
+.santa-password-toggle:hover {
+    color: var(--santa-green-dark);
+    background-color: var(--santa-green-soft);
+}
+
+.santa-password-toggle:focus-visible {
+    outline: 2px solid var(--santa-green-dark);
+    outline-offset: 2px;
+}
+
+.santa-password-toggle[aria-pressed="true"] {
+    color: var(--santa-green-dark);
+}
+
+.santa-auth-notice {
+    background-color: var(--santa-surface-alt);
+    color: var(--santa-text);
+    border: 1px solid var(--santa-border);
+    border-radius: 12px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.santa-auth-notice > i {
+    color: var(--santa-green-dark);
+}

@@ -1,0 +1,84 @@
+﻿@page
+@model RegisterConfirmationModel
+
+@{
+    ViewData["Title"] = "Confirm your account";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/auth.css" asp-append-version="true" />
+}
+
+<div class="santa-auth-page">
+    <section class="santa-auth-card">
+
+        <div class="santa-auth-header">
+            <div class="santa-auth-icon">
+                <i class="bi bi-envelope-check" aria-hidden="true"></i>
+            </div>
+
+            <h1 class="santa-auth-title">
+                You're almost there!
+            </h1>
+
+            <p class="santa-auth-description">
+                Your account has been created.
+                Please confirm your email address
+                before signing in.
+            </p>
+        </div>
+
+        @if (Model.EmailDeliveryFailed)
+        {
+            <div class="alert alert-warning" role="alert">
+                <i class="bi bi-exclamation-triangle me-2" aria-hidden="true"></i>
+
+                <strong>Your account was created successfully.</strong>
+
+                However, we couldn't send your confirmation
+                email at this time. Please request another
+                confirmation email below.
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-success" role="status">
+                <i class="bi bi-envelope-check me-2" aria-hidden="true"></i>
+
+                Check your inbox for your confirmation email.
+            </div>
+        }
+
+        <div class="santa-auth-footer">
+
+            @if (!Model.EmailDeliveryFailed)
+            {
+                <p>
+                    Didn't receive an email?
+                    Check your spam or junk folder.
+                </p>
+            }
+
+            <a asp-page="./ResendEmailConfirmation" class="btn btn-outline-success santa-auth-secondary">
+
+                <i class="bi bi-envelope" aria-hidden="true"></i>
+
+                Resend confirmation email
+
+            </a>
+        </div>
+
+        <hr class="santa-auth-divider" />
+
+        <div class="santa-auth-footer">
+            <a asp-page="./Login" class="btn btn-outline-success santa-auth-secondary">
+
+                <i class="bi bi-arrow-left" aria-hidden="true"></i>
+
+                Back to login
+
+            </a>
+        </div>
+
+    </section>
+</div>

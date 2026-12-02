@@ -129,6 +129,12 @@ a:hover {
     --bs-alert-link-color: var(--santa-danger-text);
 }
 
+.alert-success {
+    --bs-alert-color: var(--santa-green-dark);
+    --bs-alert-bg: var(--santa-green-soft);
+    --bs-alert-border-color: var(--santa-green-border);
+    --bs-alert-link-color: var(--santa-green-dark);
+}
 
 .card {
     background-color: var(--santa-surface);

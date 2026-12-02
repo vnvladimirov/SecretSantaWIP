@@ -80,3 +80,37 @@
     setTheme(root.dataset.theme || "christmas");
     setMode(root.dataset.mode || "light");
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const passwordToggles = document.querySelectorAll(
+        ".santa-password-toggle"
+    );
+
+    passwordToggles.forEach(toggle => {
+
+        toggle.addEventListener("click", () => {
+
+            const targetId = toggle.dataset.passwordTarget;
+            const input = document.getElementById(targetId);
+            const icon = toggle.querySelector("i");
+
+            if (!input || !icon) {
+                return;
+            }
+
+            const showPassword = input.type === "password";
+
+            input.type = showPassword ? "text" : "password";
+
+            icon.className = showPassword
+                ? "bi bi-eye-slash"
+                : "bi bi-eye";
+
+            toggle.setAttribute("aria-pressed", showPassword);
+
+        });
+
+    });
+
+});

@@ -1,0 +1,56 @@
+@{
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/account-manage.css" asp-append-version="true" />
+
+    @await RenderSectionAsync("Styles", required: false)
+}
+
+<div class="santa-manage-page">
+
+    <div class="santa-manage-header">
+
+        <div class="santa-manage-header-icon">
+            <i class="bi bi-person-circle" aria-hidden="true"></i>
+        </div>
+
+        <div>
+            <h1 class="santa-manage-title">
+                My account
+            </h1>
+
+            <p class="santa-manage-description">
+                Manage your personal information,
+                preferences and account security.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="santa-manage-layout">
+
+        <aside class="santa-manage-sidebar">
+            <nav aria-label="Account settings">
+
+                <h2 class="santa-manage-nav-title">
+                    Account settings
+                </h2>
+
+                <partial name="_ManageNav" />
+
+            </nav>
+        </aside>
+
+        <section class="santa-manage-content">
+            @RenderBody()
+        </section>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @await RenderSectionAsync("Scripts", required: false)
+}

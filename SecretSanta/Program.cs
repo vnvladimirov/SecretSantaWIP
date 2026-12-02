@@ -5,6 +5,9 @@ using SecretSanta.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using SecretSanta.Security;
 using Microsoft.AspNetCore.Authentication;
+using SecretSanta.Models;
+using SecretSanta.Settings;
+using Microsoft.AspNetCore.Identity.UI.Services;
 
 namespace SecretSanta;
 
@@ -21,9 +24,10 @@ public class Program
             options.UseSqlServer(connectionString));
         builder.Services.AddDatabaseDeveloperPageExceptionFilter();
         builder.Services.AddScoped<IDrawService, DrawService>();
+        builder.Services.AddScoped<IProfilePictureService, ProfilePictureService>();
 
 
-        builder.Services.AddDefaultIdentity<IdentityUser>(options =>
+        builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
             options.SignIn.RequireConfirmedAccount = true)
             .AddEntityFrameworkStores<ApplicationDbContext>();
 
@@ -92,6 +96,16 @@ public class Program
             });
 
         builder.Services.AddControllersWithViews();
+
+        builder.Services
+               .AddOptions<EmailSettings>()
+               .Bind(builder.Configuration.GetSection(
+                        EmailSettings.SectionName))
+                .ValidateDataAnnotations()
+                .ValidateOnStart();
+
+        builder.Services.AddTransient<IEmailSender, SmtpEmailSender>();
+
 
         var app = builder.Build();
         using (var scope = app.Services.CreateScope())

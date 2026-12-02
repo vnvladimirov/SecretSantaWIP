@@ -55,7 +55,7 @@ public static class DbSeeder
         context.SaveChanges();
     }
 
-    private static IdentityUser GetOrCreateDemoUser(ApplicationDbContext context)
+    private static ApplicationUser GetOrCreateDemoUser(ApplicationDbContext context)
     {
         var normalizedEmail = DemoEmail.ToUpperInvariant();
 
@@ -66,7 +66,7 @@ public static class DbSeeder
             return user;
         }
 
-        user = new IdentityUser
+        user = new ApplicationUser
         {
             UserName = DemoEmail,
             NormalizedUserName = normalizedEmail,
@@ -77,7 +77,7 @@ public static class DbSeeder
             SecurityStamp = Guid.NewGuid().ToString()
         };
 
-        user.PasswordHash = new PasswordHasher<IdentityUser>().HashPassword(user, DemoPassword);
+        user.PasswordHash = new PasswordHasher<ApplicationUser>().HashPassword(user, DemoPassword);
 
         context.Users.Add(user);
         context.SaveChanges();

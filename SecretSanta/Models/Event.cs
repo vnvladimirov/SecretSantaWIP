@@ -37,7 +37,7 @@ public class Event
 
     public string? CreatorId { get; set; }
 
-    public IdentityUser? Creator { get; set; }
+    public ApplicationUser? Creator { get; set; }
     public virtual ICollection<Participant> Participants { get; set; } = new List<Participant>();
 
     public ICollection<Assignment> Assignments { get; set; } = new List<Assignment>();

@@ -1,0 +1,127 @@
+﻿@page
+@model RegisterModel
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/auth.css" asp-append-version="true" />
+}
+
+<div class="santa-auth-page">
+    <section class="santa-auth-card">
+
+        <div class="santa-auth-header">
+            <div class="santa-auth-icon">
+                <i class="bi bi-person-plus" aria-hidden="true"></i>
+            </div>
+
+            <h1 class="santa-auth-title">
+                Join the magic!
+            </h1>
+
+            <p class="santa-auth-description">
+                Create your account and start making
+                Christmas a little more special.
+            </p>
+        </div>
+
+        <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="santa-auth-form">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+            <div class="santa-auth-field">
+                <label asp-for="Input.Email">
+                    Email address
+                </label>
+
+                <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true"
+                       placeholder="you@example.com" />
+
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+
+            <div class="santa-auth-field">
+                <label asp-for="Input.Password">
+                    Password
+                </label>
+
+                <div class="santa-password-wrapper">
+                    <input asp-for="Input.Password" class="form-control" autocomplete="new-password"
+                           aria-required="true" placeholder="Create a password" />
+
+                    <button type="button" class="santa-password-toggle" data-password-target="Input_Password"
+                            aria-label="Show password" aria-pressed="false">
+                        <i class="bi bi-eye" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+
+            <div class="santa-auth-field">
+                <label asp-for="Input.ConfirmPassword">
+                    Confirm password
+                </label>
+
+                <div class="santa-password-wrapper">
+                    <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password"
+                           aria-required="true" placeholder="Repeat your password" />
+
+                    <button type="button" class="santa-password-toggle" data-password-target="Input_ConfirmPassword"
+                            aria-label="Show password confirmation" aria-pressed="false">
+                        <i class="bi bi-eye" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+            </div>
+
+            <button id="registerSubmit" type="submit" class="btn btn-success santa-auth-submit">
+                <i class="bi bi-person-plus" aria-hidden="true"></i>
+                Create account
+            </button>
+
+        </form>
+
+        @if ((Model.ExternalLogins?.Count ?? 0) > 0)
+        {
+            <hr class="santa-auth-divider" />
+
+            <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post"
+                  class="santa-auth-form">
+
+                <p class="santa-auth-description text-center">
+                    Or sign up with
+                </p>
+
+                @foreach (var provider in Model.ExternalLogins!)
+                {
+                    <button type="submit" class="btn btn-outline-secondary" name="provider" value="@provider.Name">
+                        @provider.DisplayName
+                    </button>
+                }
+
+            </form>
+        }
+
+        <hr class="santa-auth-divider" />
+
+        <div class="santa-auth-footer">
+            <p>Already have an account?</p>
+
+            <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl"
+               class="btn btn-outline-success santa-auth-secondary">
+
+                <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>
+                Log in
+
+            </a>
+        </div>
+
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

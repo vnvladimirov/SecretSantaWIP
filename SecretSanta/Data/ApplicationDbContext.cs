@@ -4,7 +4,7 @@ using SecretSanta.Models;
 
 namespace SecretSanta.Data;
 
-public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : IdentityDbContext(options)
+public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : IdentityDbContext<ApplicationUser>(options)
 {
     public DbSet<Event> Events { get; set; } = null!;
     public DbSet<Participant> Participants { get; set; } = null!;

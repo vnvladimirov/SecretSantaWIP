@@ -1,0 +1,155 @@
+﻿@page
+@model IndexModel
+
+@{
+    ViewData["Title"] = "Profile";
+    ViewData["ActivePage"] = ManageNavPages.Index;
+}
+
+<div class="santa-manage-section-header">
+
+    <h2 class="santa-manage-section-title">
+        Your profile
+    </h2>
+
+    <p class="santa-manage-section-description">
+        Personalize your Secret Santa experience.
+    </p>
+
+</div>
+
+<partial name="_StatusMessage" for="StatusMessage" />
+
+<!-- Profile picture section -->
+
+<div class="santa-manage-avatar-section">
+
+    <h3 class="santa-manage-subtitle">
+        Profile picture
+    </h3>
+
+    <div class="santa-avatar-layout">
+
+        <div class="santa-avatar-preview">
+
+            @if (!string.IsNullOrWhiteSpace(Model.ProfilePicturePath))
+            {
+                <img src="@Url.Action("Current", "ProfilePicture", new { area = "" })" alt="Your profile picture"
+                     class="santa-profile-avatar" width="120" height="120" />
+            }
+            else
+            {
+                <div class="santa-profile-avatar santa-avatar-placeholder">
+                    <i class="bi bi-person-fill" aria-hidden="true"></i>
+                </div>
+            }
+
+        </div>
+
+        <div class="santa-avatar-controls">
+
+            <p class="santa-avatar-description">
+                Add a personal touch to your account.
+            </p>
+
+            <form method="post" asp-page-handler="Upload" enctype="multipart/form-data"
+                  class="santa-avatar-upload-form">
+
+                <label asp-for="ProfilePicture" class="visually-hidden">
+                    Choose profile picture
+                </label>
+
+                <input asp-for="ProfilePicture" type="file" class="form-control"
+                       accept="image/jpeg,image/png,image/webp" required />
+
+                <small class="santa-manage-hint">
+                    JPG, PNG or WebP. Maximum 2 MB.
+                </small>
+
+                <button type="submit" class="btn btn-success">
+
+                    <i class="bi bi-upload" aria-hidden="true"></i>
+
+                    Upload picture
+
+                </button>
+
+            </form>
+
+            @if (!string.IsNullOrWhiteSpace(Model.ProfilePicturePath))
+            {
+                <form method="post" asp-page-handler="Remove" class="santa-avatar-remove-form">
+
+                    <button type="submit" class="btn btn-outline-danger">
+
+                        <i class="bi bi-trash" aria-hidden="true"></i>
+
+                        Remove picture
+
+                    </button>
+
+                </form>
+            }
+
+        </div>
+
+    </div>
+
+</div>
+
+<hr class="santa-manage-divider" />
+
+<!-- Personal information section -->
+
+<form id="profile-form" method="post" class="santa-manage-form">
+
+    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert">
+    </div>
+
+    <div class="santa-manage-field">
+
+        <label asp-for="Username" class="form-label">
+        </label>
+
+        <input asp-for="Username" class="form-control" disabled />
+
+        <small class="santa-manage-hint">
+            Your account username.
+        </small>
+
+    </div>
+
+    <div class="santa-manage-field">
+
+        <label asp-for="Input.DisplayName" class="form-label">
+        </label>
+
+        <input asp-for="Input.DisplayName" class="form-control" maxlength="50" autocomplete="nickname"
+               placeholder="Enter your display name" />
+
+        <small class="santa-manage-hint">
+            Choose how you would like to be known.
+        </small>
+
+        <span asp-validation-for="Input.DisplayName" class="text-danger">
+        </span>
+
+    </div>
+
+    <div class="santa-manage-actions">
+
+        <button id="update-profile-button" type="submit" class="btn btn-success">
+
+            <i class="bi bi-check-lg" aria-hidden="true"></i>
+
+            Save changes
+
+        </button>
+
+    </div>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

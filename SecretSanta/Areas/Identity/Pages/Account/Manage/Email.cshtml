@@ -1,0 +1,137 @@
+﻿@page
+@model EmailModel
+
+@{
+    ViewData["Title"] = "Email address";
+    ViewData["ActivePage"] = ManageNavPages.Email;
+}
+
+<div class="santa-manage-section-header">
+
+    <h2 class="santa-manage-section-title">
+        Email address
+    </h2>
+
+    <p class="santa-manage-section-description">
+        Manage your email address and verification status.
+    </p>
+
+</div>
+
+<partial name="_StatusMessage" for="StatusMessage" />
+
+<!-- Current email -->
+
+<div class="santa-manage-email-section">
+
+    <div class="santa-email-current">
+
+        <div class="santa-email-icon">
+            <i class="bi bi-envelope" aria-hidden="true"></i>
+        </div>
+
+        <div class="santa-email-details">
+
+            <h3 class="santa-email-label">
+                Current email address
+            </h3>
+
+            <p class="santa-email-address">
+                @Model.Email
+            </p>
+
+        </div>
+
+    </div>
+
+    @if (Model.IsEmailConfirmed)
+    {
+        <div class="santa-email-status santa-email-verified">
+
+            <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+
+            <span>Email verified</span>
+
+        </div>
+    }
+    else
+    {
+        <div class="santa-email-status santa-email-unverified">
+
+            <i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
+
+            <span>Email not verified</span>
+
+        </div>
+
+        <form method="post" asp-page-handler="SendVerificationEmail" class="santa-email-verification-form">
+
+            <button id="email-verification" type="submit" class="btn btn-success">
+
+                <i class="bi bi-envelope-check" aria-hidden="true"></i>
+
+                Send verification email
+
+            </button>
+
+        </form>
+    }
+
+</div>
+
+<hr class="santa-manage-divider" />
+
+<!-- Change email -->
+
+<form id="email-form" method="post" asp-page-handler="ChangeEmail" class="santa-manage-form">
+
+    <h3 class="santa-manage-subtitle">
+        Change email address
+    </h3>
+
+    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert">
+    </div>
+
+    <div class="santa-manage-field">
+
+        <label asp-for="Input.NewEmail" class="form-label">
+            New email address
+        </label>
+
+        <input asp-for="Input.NewEmail" class="form-control" autocomplete="email"
+               placeholder="Enter your new email address" required />
+
+        <span asp-validation-for="Input.NewEmail" class="text-danger">
+        </span>
+
+    </div>
+
+    <div class="santa-manage-info">
+
+        <i class="bi bi-info-circle" aria-hidden="true"></i>
+
+        <p>
+            A confirmation link will be sent to your new
+            email address. Your current email remains
+            unchanged until you confirm the new one.
+        </p>
+
+    </div>
+
+    <div class="santa-manage-actions">
+
+        <button id="change-email-button" type="submit" class="btn btn-success">
+
+            <i class="bi bi-envelope" aria-hidden="true"></i>
+
+            Change email
+
+        </button>
+
+    </div>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

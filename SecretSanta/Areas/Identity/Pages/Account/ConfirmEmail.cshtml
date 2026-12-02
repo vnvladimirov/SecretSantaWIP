@@ -1,0 +1,44 @@
+﻿@page
+@model ConfirmEmailModel
+
+@{
+    ViewData["Title"] = "Email confirmation";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/auth.css" asp-append-version="true" />
+}
+
+<div class="santa-auth-page">
+    <section class="santa-auth-card">
+
+        <div class="santa-auth-header">
+            <div class="santa-auth-icon">
+                <i class="bi bi-envelope-check" aria-hidden="true"></i>
+            </div>
+
+            <h1 class="santa-auth-title">
+                Email confirmation
+            </h1>
+
+            <p class="santa-auth-description">
+                Check your account confirmation status below.
+            </p>
+        </div>
+
+        <partial name="_StatusMessage" model="Model.StatusMessage" />
+
+        <hr class="santa-auth-divider" />
+
+        <div class="santa-auth-footer">
+            <a asp-page="./Login" class="btn btn-success santa-auth-submit">
+
+                <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>
+
+                Back to login
+
+            </a>
+        </div>
+
+    </section>
+</div>
