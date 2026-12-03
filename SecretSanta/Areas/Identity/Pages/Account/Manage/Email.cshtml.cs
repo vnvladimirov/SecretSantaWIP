@@ -1,36 +1,45 @@
+
 // Licensed to the .NET Foundation under one or more agreements.
 // The .NET Foundation licenses this file to you under the MIT license.
-using SecretSanta.Exceptions;
-#nullable disable
 
 using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
-using System.Text.Encodings.Web;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
+using Microsoft.Extensions.Logging;
+using SecretSanta.Exceptions;
+using SecretSanta.Services;
+
 
 namespace SecretSanta.Areas.Identity.Pages.Account.Manage
 {
     public class EmailModel : PageModel
     {
         private readonly UserManager<ApplicationUser> _userManager;
-        private readonly SignInManager<ApplicationUser> _signInManager;
-        private readonly IEmailSender _emailSender;
+        private readonly IApplicationEmailSender _emailSender;
+        private readonly IEmailTemplateService _emailTemplateService;
+        private readonly ILogger<EmailModel> _logger;
+        private readonly IApplicationUrlService _applicationUrlService;
+
 
         public EmailModel(
             UserManager<ApplicationUser> userManager,
-            SignInManager<ApplicationUser> signInManager,
-            IEmailSender emailSender)
+            IApplicationEmailSender emailSender,
+            IEmailTemplateService emailTemplateService,
+            ILogger<EmailModel> logger,
+            IApplicationUrlService applicationUrlService)
         {
             _userManager = userManager;
-            _signInManager = signInManager;
             _emailSender = emailSender;
+            _emailTemplateService = emailTemplateService;
+            _logger = logger;
+            _applicationUrlService = applicationUrlService;
         }
+
 
         /// <summary>
         ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
@@ -99,6 +108,7 @@ namespace SecretSanta.Areas.Identity.Pages.Account.Manage
             return Page();
         }
 
+
         public async Task<IActionResult> OnPostChangeEmailAsync()
         {
             var user = await _userManager.GetUserAsync(User);
@@ -135,26 +145,39 @@ namespace SecretSanta.Areas.Identity.Pages.Account.Manage
             code = WebEncoders.Base64UrlEncode(
                 Encoding.UTF8.GetBytes(code));
 
-            var callbackUrl = Url.Page(
+
+            var callbackUrl = _applicationUrlService.GeneratePageUrl(
                 "/Account/ConfirmEmailChange",
-                pageHandler: null,
                 values: new
                 {
                     area = "Identity",
                     userId = userId,
                     email = Input.NewEmail,
                     code = code
-                },
-                protocol: Request.Scheme);
+                });
+
+
+            if (string.IsNullOrWhiteSpace(callbackUrl))
+            {
+                _logger.LogError(
+                    "Unable to generate email change confirmation URL.");
+
+                StatusMessage =
+                    "Error: We couldn't generate the confirmation link. " +
+                    "Please try again later.";
+
+                return RedirectToPage();
+            }
 
             try
             {
+                var emailContent =
+                    _emailTemplateService
+                        .CreateEmailChange(callbackUrl);
+
                 await _emailSender.SendEmailAsync(
                     Input.NewEmail,
-                    "Confirm your email",
-                    $"Please confirm your account by " +
-                    $"<a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>" +
-                    $"clicking here</a>.");
+                    emailContent);
 
                 StatusMessage =
                     "Confirmation link to change email sent. " +
@@ -171,8 +194,6 @@ namespace SecretSanta.Areas.Identity.Pages.Account.Manage
             return RedirectToPage();
         }
 
-
-
         public async Task<IActionResult> OnPostSendVerificationEmailAsync()
         {
             var user = await _userManager.GetUserAsync(User);
@@ -185,7 +206,8 @@ namespace SecretSanta.Areas.Identity.Pages.Account.Manage
 
             if (await _userManager.IsEmailConfirmedAsync(user))
             {
-                StatusMessage = "Your email address is already verified.";
+                StatusMessage =
+                    "Your email address is already verified.";
 
                 return RedirectToPage();
             }
@@ -208,25 +230,37 @@ namespace SecretSanta.Areas.Identity.Pages.Account.Manage
             code = WebEncoders.Base64UrlEncode(
                 Encoding.UTF8.GetBytes(code));
 
-            var callbackUrl = Url.Page(
+            var callbackUrl = _applicationUrlService.GeneratePageUrl(
                 "/Account/ConfirmEmail",
-                pageHandler: null,
                 values: new
                 {
                     area = "Identity",
                     userId = userId,
                     code = code
-                },
-                protocol: Request.Scheme);
+                });
+
+
+            if (string.IsNullOrWhiteSpace(callbackUrl))
+            {
+                _logger.LogError(
+                    "Unable to generate email verification URL.");
+
+                StatusMessage =
+                    "Error: We couldn't generate the verification link. " +
+                    "Please try again later.";
+
+                return RedirectToPage();
+            }
 
             try
             {
+                var emailContent =
+                    _emailTemplateService
+                        .CreateEmailConfirmation(callbackUrl);
+
                 await _emailSender.SendEmailAsync(
                     email,
-                    "Confirm your email",
-                    $"Please confirm your account by " +
-                    $"<a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>" +
-                    $"clicking here</a>.");
+                    emailContent);
 
                 StatusMessage =
                     "Verification email sent. Please check your email.";
@@ -240,6 +274,5 @@ namespace SecretSanta.Areas.Identity.Pages.Account.Manage
 
             return RedirectToPage();
         }
-
     }
 }

@@ -285,16 +285,30 @@ align-items: center;
   color: var(--santa-navbar-text);
 }
 
-@media (max-width: 991.98px) {
-  .santa-navbar .navbar-collapse {
-    padding-top: 0.75rem;
-  }
 
-  .santa-account {
-    padding-top: 0.5rem;
-    border-top: 1px solid rgba(var(--santa-navbar-text-rgb), 0.2);
-  }
+@media (max-width: 991.98px) {
+
+    .santa-appearance {
+        margin-right: 0;
+        padding: 0.75rem 0;
+        justify-content: flex-start;
+    }
+
+    .santa-theme-menu {
+        left: 0;
+        right: auto;
+
+        min-width: min(230px, calc(100vw - 2rem));
+        max-width: calc(100vw - 2rem);
+
+        margin-top: 0.5rem !important;
+    }
+
+    .santa-theme-option {
+        white-space: normal;
+    }
 }
+
 
 html,
 body {

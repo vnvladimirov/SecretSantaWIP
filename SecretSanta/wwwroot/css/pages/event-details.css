@@ -490,3 +490,245 @@
         transition: none;
     }
 }
+
+/* =========================================
+   DRAW NOTIFICATIONS
+   ========================================= */
+
+.santa-notifications-card {
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.santa-notification-stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.santa-notification-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--santa-border-subtle);
+    border-radius: 14px;
+    background: var(--santa-surface);
+}
+
+.santa-notification-stat span {
+    color: var(--santa-muted);
+    font-size: 0.82rem;
+    font-weight: 650;
+}
+
+.santa-notification-stat strong {
+    color: var(--santa-text);
+    font-size: 1.65rem;
+    line-height: 1.2;
+}
+
+.santa-notification-stat-sent strong {
+    color: var(--santa-green-dark);
+}
+
+.santa-notification-stat-failed strong {
+    color: var(--santa-red-dark);
+}
+
+.santa-notification-stat-pending strong {
+    color: var(--santa-text);
+}
+
+/* Delivery progress */
+
+.santa-notification-progress {
+    margin: 1.5rem 0;
+}
+
+/* Participant notification list */
+
+.santa-notification-list {
+    overflow: hidden;
+    border: 1px solid var(--santa-border);
+    border-radius: 15px;
+    background: var(--santa-surface);
+}
+
+.santa-notification-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1rem;
+}
+
+.santa-notification-row + .santa-notification-row {
+    border-top: 1px solid var(--santa-border-subtle);
+}
+
+.santa-notification-person {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.santa-notification-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--santa-green-border);
+    border-radius: 12px;
+    background: var(--santa-green-soft);
+    color: var(--santa-green-dark);
+    font-size: 1.15rem;
+}
+
+.santa-notification-identity {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 0.2rem;
+}
+
+.santa-notification-identity strong {
+    color: var(--santa-text);
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+}
+
+.santa-notification-identity span {
+    color: var(--santa-muted);
+    font-size: 0.78rem;
+}
+
+/* Notification status badges */
+
+.santa-notification-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 0.4rem;
+    padding: 0.4rem 0.7rem;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-size: 0.78rem;
+    font-weight: 650;
+}
+
+.santa-notification-sent {
+    border-color: var(--santa-green-border);
+    background: var(--santa-green-soft);
+    color: var(--santa-green-dark);
+}
+
+.santa-notification-failed {
+    border-color: var(--santa-danger-border);
+    background: var(--santa-danger-soft);
+    color: var(--santa-red-dark);
+}
+
+.santa-notification-pending {
+    border-color: var(--santa-yellow-border);
+    background: var(--santa-yellow);
+    color: var(--santa-text-on-accent);
+}
+
+.santa-notification-not-requested {
+    border-color: var(--santa-border);
+    background: var(--santa-surface-alt);
+    color: var(--santa-muted);
+}
+
+/* Retry controls */
+
+.santa-notification-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--santa-border);
+}
+
+.santa-notification-footer p {
+    flex: 1 1 240px;
+    margin: 0;
+    color: var(--santa-muted);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.santa-retry-button {
+    border: 1px solid var(--santa-yellow-border);
+    border-radius: 11px;
+    background: var(--santa-yellow);
+    color: var(--santa-text-on-accent);
+    font-weight: 650;
+}
+
+.santa-retry-button:hover {
+    border-color: var(--santa-gold);
+    background: var(--santa-yellow-light);
+    color: var(--santa-text-on-accent);
+}
+
+.santa-notification-note {
+    margin: 1rem 0 0;
+    color: var(--santa-muted);
+    font-size: 0.85rem;
+}
+
+.santa-notification-complete {
+    color: var(--santa-green-dark);
+}
+
+/* Responsive layout */
+
+@media (max-width: 991.98px) {
+    .santa-notification-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575.98px) {
+    .santa-notification-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .santa-notification-stat:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .santa-notification-row {
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        padding: 0.8rem;
+    }
+
+    .santa-notification-person {
+        flex: 1 1 140px;
+    }
+
+    .santa-notification-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .santa-notification-footer p {
+        flex: auto;
+    }
+
+    .santa-notification-footer form,
+    .santa-retry-button {
+        width: 100%;
+    }
+}

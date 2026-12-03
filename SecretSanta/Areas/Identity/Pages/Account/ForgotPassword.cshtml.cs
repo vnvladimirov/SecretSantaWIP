@@ -1,19 +1,15 @@
-// Licensed to the .NET Foundation under one or more agreements.
-// The .NET Foundation licenses this file to you under the MIT license.
-#nullable disable
-
 using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
-using System.Text.Encodings.Web;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
 using SecretSanta.Exceptions;
+using Microsoft.Extensions.Logging;
+using SecretSanta.Services;
 
 
 namespace SecretSanta.Areas.Identity.Pages.Account
@@ -22,13 +18,26 @@ namespace SecretSanta.Areas.Identity.Pages.Account
     public class ForgotPasswordModel : PageModel
     {
         private readonly UserManager<ApplicationUser> _userManager;
-        private readonly IEmailSender _emailSender;
+        private readonly IApplicationEmailSender _emailSender;
+        private readonly IEmailTemplateService _emailTemplateService;
+        private readonly ILogger<ForgotPasswordModel> _logger;
+        private readonly IApplicationUrlService _applicationUrlService;
 
-        public ForgotPasswordModel(UserManager<ApplicationUser> userManager, IEmailSender emailSender)
+        public ForgotPasswordModel(
+            UserManager<ApplicationUser> userManager,
+            IApplicationEmailSender emailSender,
+            IEmailTemplateService emailTemplateService,
+            ILogger<ForgotPasswordModel> logger,
+            IApplicationUrlService applicationUrlService)
         {
             _userManager = userManager;
             _emailSender = emailSender;
+            _emailTemplateService = emailTemplateService;
+            _logger = logger;
+            _applicationUrlService = applicationUrlService;
         }
+
+
 
         /// <summary>
         ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
@@ -51,6 +60,7 @@ namespace SecretSanta.Areas.Identity.Pages.Account
             [EmailAddress]
             public string Email { get; set; }
         }
+
 
 
         public async Task<IActionResult> OnPostAsync()
@@ -77,35 +87,43 @@ namespace SecretSanta.Areas.Identity.Pages.Account
             code = WebEncoders.Base64UrlEncode(
                 Encoding.UTF8.GetBytes(code));
 
-            var callbackUrl = Url.Page(
+
+            var callbackUrl = _applicationUrlService.GeneratePageUrl(
                 "/Account/ResetPassword",
-                pageHandler: null,
                 values: new
                 {
                     area = "Identity",
-                    code
-                },
-                protocol: Request.Scheme);
+                    code = code
+                });
 
-            try
+
+            if (string.IsNullOrWhiteSpace(callbackUrl))
             {
-                await _emailSender.SendEmailAsync(
-                    Input.Email,
-                    "Reset Password",
-                    $"Please reset your password by " +
-                    $"<a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>" +
-                    $"clicking here</a>.");
+                _logger.LogError(
+                    "Unable to generate password reset URL.");
             }
-            catch (EmailDeliveryException)
+            else
             {
-                // The SMTP service has already logged the failure.
-                // Preserve the generic response to prevent
-                // disclosing whether the account exists.
+                try
+                {
+                    var emailContent =
+                        _emailTemplateService
+                            .CreatePasswordReset(callbackUrl);
+
+                    await _emailSender.SendEmailAsync(
+                        Input.Email,
+                        emailContent);
+                }
+                catch (EmailDeliveryException)
+                {
+                    // The SMTP service has already logged the failure.
+                    // Preserve the generic response to prevent
+                    // disclosing whether the account exists.
+                }
             }
 
             return RedirectToPage("./ForgotPasswordConfirmation");
         }
-
     }
 }
 

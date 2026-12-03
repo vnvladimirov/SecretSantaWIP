@@ -65,7 +65,7 @@ public class DrawService : IDrawService
             return new DrawResult(false, "The draw could not be saved. Please try again.");
         }
 
-        return new DrawResult(true);
+        return new DrawResult(true, Round: round);
     }
 
 

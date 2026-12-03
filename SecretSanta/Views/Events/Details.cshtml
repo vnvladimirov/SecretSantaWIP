@@ -1,4 +1,5 @@
 @model SecretSanta.Models.Event
+@using SecretSanta.Models.Enums
 
 @{
     ViewData["Title"] = "Event Details";
@@ -7,6 +8,38 @@
     var latestRound = hasAssignments
         ? Model.Assignments.Max(a => a.Round)
         : 0;
+    
+    var latestAssignments = Model.Assignments
+        .Where(a => a.Round == latestRound)
+        .ToList();
+
+    var notificationTotal = latestAssignments.Count;
+
+    var notificationsSent = latestAssignments.Count(a =>
+        a.NotificationStatus == DrawNotificationStatus.Sent);
+
+    var notificationsFailed = latestAssignments.Count(a =>
+        a.NotificationStatus == DrawNotificationStatus.Failed);
+
+    var notificationsPending = latestAssignments.Count(a =>
+        a.NotificationStatus == DrawNotificationStatus.Pending);
+
+    var notificationsNotRequested = latestAssignments.Count(a =>
+        a.NotificationStatus == DrawNotificationStatus.NotRequested);
+
+    var notificationProgress = notificationTotal > 0
+        ? (int)Math.Round(
+            (double)notificationsSent / notificationTotal * 100)
+        : 0;
+
+    var participantNames = Model.Participants
+        .ToDictionary(p => p.Id, p => p.Name);
+
+    var notificationRows = latestAssignments
+        .OrderBy(a => participantNames.GetValueOrDefault(
+            a.GiverId, "Unknown participant"))
+        .ToList();
+
 
     var canDraw = Model.Participants.Count >= Model.MinParticipants;
 
@@ -174,6 +207,223 @@
     </section>
 
 
+    @if (hasAssignments)
+    {
+        <section class="card santa-event-info-card
+            santa-notifications-card">
+
+            <div class="santa-section-heading">
+
+                <div class="santa-section-heading-icon">
+                    <i class="bi bi-envelope-paper" aria-hidden="true"></i>
+                </div>
+
+                <div>
+                    <h2>Draw notifications</h2>
+
+                    <p>
+                        Email delivery status for round @latestRound.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="santa-notification-stats">
+
+                <div class="santa-notification-stat">
+                    <span>Total</span>
+                    <strong>@notificationTotal</strong>
+                </div>
+
+                <div class="santa-notification-stat
+                    santa-notification-stat-sent">
+                    <span>Sent</span>
+                    <strong>@notificationsSent</strong>
+                </div>
+
+                <div class="santa-notification-stat
+                    santa-notification-stat-failed">
+                    <span>Failed</span>
+                    <strong>@notificationsFailed</strong>
+                </div>
+
+                <div class="santa-notification-stat
+                    santa-notification-stat-pending">
+                    <span>Pending</span>
+                    <strong>@notificationsPending</strong>
+                </div>
+
+                <div class="santa-notification-stat">
+                    <span>Not requested</span>
+                    <strong>@notificationsNotRequested</strong>
+                </div>
+
+            </div>
+
+            <div class="santa-notification-progress">
+
+                <div class="santa-participant-progress-label">
+                    <span>Email delivery progress</span>
+                    <strong>@notificationProgress%</strong>
+                </div>
+
+                <div class="progress santa-participant-progress" role="progressbar" aria-label="Email delivery progress"
+                     aria-valuenow="@notificationProgress" aria-valuemin="0" aria-valuemax="100">
+
+                    <div class="progress-bar
+                        santa-participant-progress-bar" style="width: @(notificationProgress)%">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="santa-notification-list">
+
+                @foreach (var assignment in notificationRows)
+                {
+                    var participantName =
+                        participantNames.GetValueOrDefault(
+                            assignment.GiverId,
+                            "Unknown participant");
+
+                    var statusClass =
+                        assignment.NotificationStatus switch
+                        {
+                            DrawNotificationStatus.Sent
+                                => "sent",
+
+                            DrawNotificationStatus.Failed
+                                => "failed",
+
+                            DrawNotificationStatus.Pending
+                                => "pending",
+
+                            _ => "not-requested"
+                        };
+
+                    var statusIcon =
+                        assignment.NotificationStatus switch
+                        {
+                            DrawNotificationStatus.Sent
+                                => "bi-check-circle-fill",
+
+                            DrawNotificationStatus.Failed
+                                => "bi-exclamation-circle-fill",
+
+                            DrawNotificationStatus.Pending
+                                => "bi-hourglass-split",
+
+                            _ => "bi-dash-circle"
+                        };
+
+                    var statusLabel =
+                        assignment.NotificationStatus switch
+                        {
+                            DrawNotificationStatus.Sent
+                                => "Sent",
+
+                            DrawNotificationStatus.Failed
+                                => "Failed",
+
+                            DrawNotificationStatus.Pending
+                                => "Pending",
+
+                            _ => "Not requested"
+                        };
+
+                    <div class="santa-notification-row">
+
+                        <div class="santa-notification-person">
+
+                            <div class="santa-notification-avatar">
+                                <i class="bi bi-person" aria-hidden="true"></i>
+                            </div>
+
+                            <div class="santa-notification-identity">
+
+                                <strong>@participantName</strong>
+
+                                <span>
+                                    @assignment.NotificationAttempts
+                                    @(assignment.NotificationAttempts == 1
+                                        ? "attempt"
+                                        : "attempts")
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <span class="santa-notification-badge
+                            santa-notification-@statusClass">
+
+                            <i class="bi @statusIcon" aria-hidden="true"></i>
+
+                            @statusLabel
+
+                        </span>
+
+                    </div>
+                }
+
+            </div>
+
+            @if (notificationsFailed > 0)
+            {
+                <div class="santa-notification-footer">
+
+                    <p>
+                        Retry failed emails without generating
+                        new assignments. Retried emails contain
+                        a private access link instead of the
+                        recipient's name.
+                    </p>
+
+                    <form asp-action="RetryNotifications" asp-route-id="@Model.Id" method="post" class="santa-inline-form"
+                          onsubmit="return confirm('Retry failed email notifications?');">
+
+                        <input type="hidden" name="round" value="@latestRound" />
+
+                        <button type="submit" class="btn santa-retry-button">
+
+                            <i class="bi bi-arrow-clockwise me-2" aria-hidden="true"></i>
+
+                            Retry failed emails (@notificationsFailed)
+
+                        </button>
+
+                    </form>
+
+                </div>
+            }
+
+            @if (notificationsPending > 0)
+            {
+                <p class="santa-notification-note">
+                    <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
+
+                    Pending notifications may still be processing
+                    or may have been interrupted.
+                </p>
+            }
+
+            @if (notificationsSent == notificationTotal
+                 && notificationTotal > 0)
+            {
+                <p class="santa-notification-note
+                    santa-notification-complete">
+
+                    <i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i>
+
+                    All notifications have been successfully sent.
+
+                </p>
+            }
+
+        </section>
+    }
+
     <section class="santa-participants-section">
 
         <div class="santa-participants-heading">
@@ -228,13 +478,41 @@
             <div class="santa-draw-area">
                 @if (canDraw)
                 {
-                    <form asp-action="Draw" asp-route-id="@Model.Id" method="post" class="santa-inline-form"
-                          onsubmit="return confirm('@(hasAssignments ? "Start a new round? Participants will see their new recipient, and pairs from earlier rounds will not be repeated." : "Draw the names now?")');">
-                        <button type="submit" class="btn btn-warning santa-draw-button">
-                            <i class="bi bi-shuffle me-2" aria-hidden="true"></i>
-                            @(hasAssignments ? "Draw again" : "Draw names")
-                        </button>
+                    
+                    <form asp-action="Draw" asp-route-id="@Model.Id" method="post" class="santa-inline-form" onsubmit="return confirm('@(hasAssignments
+                              ? "Start a new round? Participants will receive new assignments."
+                              : "Draw the names now?")');">
+
+                        <div class="d-flex flex-column gap-2">
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="sendNotifications" value="true"
+                                       id="sendNotifications" checked />
+
+                                <label class="form-check-label" for="sendNotifications">
+                                    Notify participants by email
+                                </label>
+                            </div>
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="includeRecipientName" value="true"
+                                       id="includeRecipientName" checked />
+
+                                <label class="form-check-label" for="includeRecipientName">
+                                    Include recipient's name in email
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn btn-warning santa-draw-button">
+                                <i class="bi bi-shuffle me-2" aria-hidden="true"></i>
+
+                                @(hasAssignments ? "Draw again" : "Draw names")
+                            </button>
+
+                        </div>
+
                     </form>
+
                 }
                 else
                 {

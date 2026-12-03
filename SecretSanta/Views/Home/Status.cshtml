@@ -1,13 +1,70 @@
 @model int
 
 @{
-    ViewData["Title"] = Model == 404 ? "Page not found" : "Something went wrong";
+    var title = Model switch
+    {
+        400 => "Bad request",
+        401 => "Authentication required",
+        403 => "Access denied",
+        404 => "Page not found",
+        429 => "Too many requests",
+        500 => "Something went wrong",
+        _ => "Something went wrong"
+    };
+
+    var description = Model switch
+    {
+        400 => "We couldn't process your request.",
+        401 => "Please sign in to continue.",
+        403 => "You don't have permission to access this page.",
+        404 => "We couldn't find what you were looking for.",
+        429 => "You've made too many requests. Please wait a while before trying again.",
+        500 => "An unexpected error occurred. Please try again later.",
+        _ => "Something went wrong. Please try again."
+    };
+
+    var icon = Model switch
+    {
+        400 => "bi-exclamation-circle",
+        401 => "bi-person-lock",
+        403 => "bi-shield-lock",
+        404 => "bi-search",
+        429 => "bi-hourglass-split",
+        500 => "bi-exclamation-triangle",
+        _ => "bi-exclamation-circle"
+    };
+
+    ViewData["Title"] = title;
 }
 
 <div class="text-center py-5">
+
+    <div class="mb-3">
+        <i class="bi @icon display-4" aria-hidden="true"></i>
+    </div>
+
     <h1 class="display-3">@Model</h1>
-    <p class="lead">
-        @(Model == 404 ? "We couldn't find what you were looking for." : "Something went wrong. Please try again.")
+
+    <h2 class="h4 mb-3">@title</h2>
+
+    <p class="lead mb-4">
+        @description
     </p>
-    <a asp-controller="Events" asp-action="Index" class="btn btn-primary">Back to events</a>
+
+    @if (Model == 429)
+    {
+        <p class="mb-4">
+            This temporary restriction helps us keep
+            SecretSanta secure and available for everyone.
+        </p>
+    }
+
+    <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-success">
+
+        <i class="bi bi-house-door me-2" aria-hidden="true"></i>
+
+        Back to home
+
+    </a>
+
 </div>

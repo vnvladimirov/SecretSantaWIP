@@ -6,11 +6,14 @@ using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.Extensions.Options;
 using MimeKit;
 using SecretSanta.Exceptions;
+using SecretSanta.Models.Emails;
 using SecretSanta.Settings;
 
 namespace SecretSanta.Services
 {
-    public sealed class SmtpEmailSender : IEmailSender
+    public sealed class SmtpEmailSender :
+        IEmailSender,
+        IApplicationEmailSender
     {
         private readonly EmailSettings _settings;
         private readonly ILogger<SmtpEmailSender> _logger;
@@ -23,10 +26,39 @@ namespace SecretSanta.Services
             _logger = logger;
         }
 
-        public async Task SendEmailAsync(
+        // Compatibility with ASP.NET Core Identity.
+        public Task SendEmailAsync(
             string email,
             string subject,
             string htmlMessage)
+        {
+            return SendInternalAsync(
+                email,
+                subject,
+                htmlMessage,
+                null);
+        }
+
+        // Application-level email sending.
+        public Task SendEmailAsync(
+            string email,
+            EmailContent content)
+        {
+            ArgumentNullException.ThrowIfNull(content);
+
+            return SendInternalAsync(
+                email,
+                content.Subject,
+                content.HtmlBody,
+                content.PlainTextBody);
+        }
+
+        // Shared SMTP delivery implementation.
+        private async Task SendInternalAsync(
+            string email,
+            string subject,
+            string htmlMessage,
+            string? plainTextMessage)
         {
             var message = new MimeMessage();
 
@@ -38,10 +70,17 @@ namespace SecretSanta.Services
 
             message.Subject = subject;
 
-            message.Body = new BodyBuilder
+            var bodyBuilder = new BodyBuilder
             {
                 HtmlBody = htmlMessage
-            }.ToMessageBody();
+            };
+
+            if (!string.IsNullOrWhiteSpace(plainTextMessage))
+            {
+                bodyBuilder.TextBody = plainTextMessage;
+            }
+
+            message.Body = bodyBuilder.ToMessageBody();
 
             using var client = new SmtpClient();
 
@@ -60,7 +99,8 @@ namespace SecretSanta.Services
 
                 await client.AuthenticateAsync(mechanism);
 
-                await client.SendAsync(new SendRequest(message));
+                await client.SendAsync(
+                    new SendRequest(message));
             }
             catch (Exception ex) when (
                 ex is IOException ||

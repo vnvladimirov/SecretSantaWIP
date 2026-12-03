@@ -246,6 +246,15 @@ namespace SecretSanta.Migrations
                     b.Property<int>("GiverId")
                         .HasColumnType("int");
 
+                    b.Property<int>("NotificationAttempts")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("NotificationSentAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("NotificationStatus")
+                        .HasColumnType("int");
+
                     b.Property<int>("ReceiverId")
                         .HasColumnType("int");
 

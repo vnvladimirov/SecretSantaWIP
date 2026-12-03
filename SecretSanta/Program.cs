@@ -24,12 +24,27 @@ public class Program
             options.UseSqlServer(connectionString));
         builder.Services.AddDatabaseDeveloperPageExceptionFilter();
         builder.Services.AddScoped<IDrawService, DrawService>();
+        builder.Services.AddScoped<IDrawService, DrawService>();
+        builder.Services.AddScoped<
+            IDrawNotificationService,
+            DrawNotificationService>();
+        builder.Services.AddScoped<IProfilePictureService, ProfilePictureService>();
         builder.Services.AddScoped<IProfilePictureService, ProfilePictureService>();
 
 
+
         builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
-            options.SignIn.RequireConfirmedAccount = true)
-            .AddEntityFrameworkStores<ApplicationDbContext>();
+        {
+            options.SignIn.RequireConfirmedAccount = true;
+
+            // Account lockout configuration.
+            options.Lockout.AllowedForNewUsers = true;
+            options.Lockout.MaxFailedAccessAttempts = 5;
+            options.Lockout.DefaultLockoutTimeSpan =
+                TimeSpan.FromMinutes(5);
+        })
+        .AddEntityFrameworkStores<ApplicationDbContext>();
+
 
         // Separate authentication cookie for Secret Santa participants.
         builder.Services
@@ -96,6 +111,7 @@ public class Program
             });
 
         builder.Services.AddControllersWithViews();
+        builder.Services.AddSecretSantaRateLimiting();
 
         builder.Services
                .AddOptions<EmailSettings>()
@@ -104,10 +120,39 @@ public class Program
                 .ValidateDataAnnotations()
                 .ValidateOnStart();
 
-        builder.Services.AddTransient<IEmailSender, SmtpEmailSender>();
+        builder.Services
+            .AddOptions<ApplicationSettings>()
+            .Bind(builder.Configuration.GetSection(
+                ApplicationSettings.SectionName))
+            .ValidateDataAnnotations()
+            .Validate(
+                settings => ApplicationSettings.IsValidBaseUrl(
+                    settings.BaseUrl),
+                "ApplicationSettings:BaseUrl must be a valid HTTPS origin.")
+            .ValidateOnStart();
+
+
+        builder.Services.AddSingleton<
+            IApplicationUrlService,
+            ApplicationUrlService>();
+            
+        builder.Services.AddSingleton<
+            IEmailTemplateService,
+            EmailTemplateService>();
+
+        builder.Services.AddTransient<SmtpEmailSender>();
+
+        builder.Services.AddTransient<IEmailSender>(provider =>
+            provider.GetRequiredService<SmtpEmailSender>());
+
+        builder.Services.AddTransient<IApplicationEmailSender>(provider =>
+            provider.GetRequiredService<SmtpEmailSender>());
+
 
 
         var app = builder.Build();
+        // Load and validate required email template files at startup.
+        _ = app.Services.GetRequiredService<IEmailTemplateService>();
         using (var scope = app.Services.CreateScope())
         {
             var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
@@ -130,13 +175,16 @@ public class Program
             // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
             app.UseHsts();
         }
-        app.UseStatusCodePagesWithReExecute("/Home/Status", "?code={0}");
+
+        app.UseStatusCodePagesWithReExecute(
+            "/Home/Status", "?code={0}");
+
         app.UseHttpsRedirection();
         app.UseRouting();
 
         app.UseAuthentication();
+        app.UseRateLimiter();
         app.UseAuthorization();
-
         app.MapStaticAssets();
         app.MapControllerRoute(
             name: "default",

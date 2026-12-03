@@ -3,18 +3,17 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
-using System.Text.Encodings.Web;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Logging;
 using SecretSanta.Exceptions;
+using SecretSanta.Services;
 
 namespace SecretSanta.Areas.Identity.Pages.Account
 {
@@ -25,14 +24,19 @@ namespace SecretSanta.Areas.Identity.Pages.Account
         private readonly IUserStore<ApplicationUser> _userStore;
         private readonly IUserEmailStore<ApplicationUser> _emailStore;
         private readonly ILogger<RegisterModel> _logger;
-        private readonly IEmailSender _emailSender;
+        private readonly IApplicationEmailSender _emailSender;
+        private readonly IEmailTemplateService _emailTemplateService;
+        private readonly IApplicationUrlService _applicationUrlService;
+
 
         public RegisterModel(
             UserManager<ApplicationUser> userManager,
             IUserStore<ApplicationUser> userStore,
             SignInManager<ApplicationUser> signInManager,
             ILogger<RegisterModel> logger,
-            IEmailSender emailSender)
+            IApplicationEmailSender emailSender,
+            IEmailTemplateService emailTemplateService,
+            IApplicationUrlService applicationUrlService)
         {
             _userManager = userManager;
             _userStore = userStore;
@@ -40,7 +44,11 @@ namespace SecretSanta.Areas.Identity.Pages.Account
             _signInManager = signInManager;
             _logger = logger;
             _emailSender = emailSender;
+            _emailTemplateService = emailTemplateService;
+            _applicationUrlService = applicationUrlService;
         }
+
+
 
         /// <summary>
         ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
@@ -103,44 +111,88 @@ namespace SecretSanta.Areas.Identity.Pages.Account
             ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
         }
 
-        public async Task<IActionResult> OnPostAsync(string returnUrl = null)
+
+        public async Task<IActionResult> OnPostAsync(
+            string returnUrl = null)
         {
-            returnUrl ??= Url.Content("~/");
-            ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
+            if (string.IsNullOrWhiteSpace(returnUrl) ||
+                      !Url.IsLocalUrl(returnUrl))
+            {
+                returnUrl = Url.Content("~/");
+            }
+
+            ExternalLogins = (await _signInManager
+                .GetExternalAuthenticationSchemesAsync())
+                .ToList();
+
             if (ModelState.IsValid)
             {
                 var user = CreateUser();
 
-                await _userStore.SetUserNameAsync(user, Input.Email, CancellationToken.None);
-                await _emailStore.SetEmailAsync(user, Input.Email, CancellationToken.None);
-                var result = await _userManager.CreateAsync(user, Input.Password);
+                await _userStore.SetUserNameAsync(
+                    user,
+                    Input.Email,
+                    CancellationToken.None);
+
+                await _emailStore.SetEmailAsync(
+                    user,
+                    Input.Email,
+                    CancellationToken.None);
+
+                var result = await _userManager.CreateAsync(
+                    user,
+                    Input.Password);
 
                 if (result.Succeeded)
                 {
-                    _logger.LogInformation("User created a new account with password.");
+                    _logger.LogInformation(
+                        "User created a new account with password.");
 
-                    var userId = await _userManager.GetUserIdAsync(user);
-                    var code = await _userManager.GenerateEmailConfirmationTokenAsync(user);
-                    code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
-                    var callbackUrl = Url.Page(
+                    var userId =
+                        await _userManager.GetUserIdAsync(user);
+
+                    var code =
+                        await _userManager
+                            .GenerateEmailConfirmationTokenAsync(user);
+
+                    code = WebEncoders.Base64UrlEncode(
+                        Encoding.UTF8.GetBytes(code));
+
+
+                    var callbackUrl = _applicationUrlService.GeneratePageUrl(
                         "/Account/ConfirmEmail",
-                        pageHandler: null,
-                        values: new { area = "Identity", userId = userId, code = code, returnUrl = returnUrl },
-                        protocol: Request.Scheme);
+                        values: new
+                        {
+                            area = "Identity",
+                            userId = userId,
+                            code = code,
+                            returnUrl = returnUrl
+                        });
 
 
-                    try
+                    if (string.IsNullOrWhiteSpace(callbackUrl))
                     {
-                        await _emailSender.SendEmailAsync(
-                            Input.Email,
-                            "Confirm your email",
-                            $"Please confirm your account by " +
-                            $"<a href='{HtmlEncoder.Default.Encode(callbackUrl)}'>" +
-                            $"clicking here</a>.");
-                    }
-                    catch (EmailDeliveryException)
-                    {
+                        _logger.LogError(
+                            "Unable to generate email confirmation URL.");
+
                         TempData["EmailDeliveryFailed"] = true;
+                    }
+                    else
+                    {
+                        try
+                        {
+                            var emailContent =
+                                _emailTemplateService
+                                    .CreateEmailConfirmation(callbackUrl);
+
+                            await _emailSender.SendEmailAsync(
+                                Input.Email,
+                                emailContent);
+                        }
+                        catch (EmailDeliveryException)
+                        {
+                            TempData["EmailDeliveryFailed"] = true;
+                        }
                     }
 
                     if (_userManager.Options.SignIn.RequireConfirmedAccount)
@@ -161,17 +213,19 @@ namespace SecretSanta.Areas.Identity.Pages.Account
 
                         return LocalRedirect(returnUrl);
                     }
-
                 }
+
                 foreach (var error in result.Errors)
                 {
-                    ModelState.AddModelError(string.Empty, error.Description);
+                    ModelState.AddModelError(
+                        string.Empty,
+                        error.Description);
                 }
             }
 
-            // If we got this far, something failed, redisplay form
             return Page();
         }
+
 
         private ApplicationUser CreateUser()
         {
