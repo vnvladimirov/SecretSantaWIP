@@ -158,7 +158,7 @@ namespace SecretSanta.Services
             string? recipientName,
             string eventName,
             DateTime eventDate,
-            decimal budget,
+            string formattedBudget,
             string organizerName,
             string invitationUrl)
         {
@@ -170,10 +170,6 @@ namespace SecretSanta.Services
 
             var formattedDate = eventDate.ToString(
                 "dd MMMM yyyy",
-                CultureInfo.InvariantCulture);
-
-            var formattedBudget = budget.ToString(
-                "0.00",
                 CultureInfo.InvariantCulture);
 
             var recipientSection = string.IsNullOrWhiteSpace(recipientName)

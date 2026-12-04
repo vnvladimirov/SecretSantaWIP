@@ -136,12 +136,14 @@ public class ParticipantAccessController : Controller
                 return Forbid();
             }
 
-            var participant = await _context.Participants
-                .AsNoTracking()
-                .Include(p => p.Event)
-                .FirstOrDefaultAsync(p =>
-                    p.Id == participantId &&
-                    p.EventId == eventId);
+        var participant = await _context.Participants
+            .AsNoTracking()
+            .Include(p => p.Event)
+            .FirstOrDefaultAsync(p =>
+                p.Id == participantId &&
+                p.EventId == eventId);
+        ViewBag.Participant = participant;
+        ViewBag.EventName = participant.Event.Name;
 
             if (participant == null)
                 return NotFound();

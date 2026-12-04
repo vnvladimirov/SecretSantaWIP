@@ -1,55 +1,45 @@
 ﻿@page
 @model IndexModel
+@using SecretSanta.Helpers
 
 @{
     ViewData["Title"] = "Profile";
     ViewData["ActivePage"] = ManageNavPages.Index;
+
+    var initials = AvatarHelper.GetInitials(
+        Model.Input.DisplayName,
+        Model.Username);
 }
-
-<div class="santa-manage-section-header">
-
-    <h2 class="santa-manage-section-title">
-        Your profile
-    </h2>
-
-    <p class="santa-manage-section-description">
-        Personalize your Secret Santa experience.
-    </p>
-
-</div>
 
 <partial name="_StatusMessage" for="StatusMessage" />
 
 <!-- Profile picture section -->
 
 <div class="santa-manage-avatar-section">
-
     <h3 class="santa-manage-subtitle">
         Profile picture
     </h3>
-
     <div class="santa-avatar-layout">
-
         <div class="santa-avatar-preview">
-
-            @if (!string.IsNullOrWhiteSpace(Model.ProfilePicturePath))
-            {
-                <img src="@Url.Action("Current", "ProfilePicture", new { area = "" })" alt="Your profile picture"
-                     class="santa-profile-avatar" width="120" height="120" />
-            }
-            else
-            {
-                <div class="santa-profile-avatar santa-avatar-placeholder">
-                    <i class="bi bi-person-fill" aria-hidden="true"></i>
-                </div>
-            }
-
+            <div class="santa-profile-avatar santa-avatar-placeholder santa-profile-avatar-frame">
+                <span aria-hidden="true">
+                    @initials
+                </span>
+                @if (!string.IsNullOrWhiteSpace(
+                    Model.ProfilePicturePath))
+                {
+                    <img src="@Url.Action("Current", "ProfilePicture", new { area = "" })" alt="Your profile picture"
+                         width="120" height="120" onerror="this.hidden = true;" />
+                }
+            </div>
         </div>
-
         <div class="santa-avatar-controls">
 
             <p class="santa-avatar-description">
-                Add a personal touch to your account.
+                Personalize your account with a profile picture.
+                Your picture will also appear in the navigation bar.
+                If no picture is uploaded, your initials will be used,
+                so it's better than nothing.
             </p>
 
             <form method="post" asp-page-handler="Upload" enctype="multipart/form-data"

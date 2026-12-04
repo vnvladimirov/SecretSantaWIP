@@ -1,0 +1,457 @@
+@{
+    ViewData["Title"] = "FAQ & How it works";
+
+    var isAuthenticated = User.Identity?.IsAuthenticated == true;
+
+    var organizerSteps = new[]
+    {
+        (
+            Icon: "bi-calendar-heart",
+            Title: "Create your event",
+            Description: "Choose an event name, celebration date, gift budget, currency and minimum number of participants."
+        ),
+        (
+            Icon: "bi-people",
+            Title: "Add your participants",
+            Description: "Add your friends, family or colleagues. Configure partner restrictions if needed."
+        ),
+        (
+            Icon: "bi-shuffle",
+            Title: "Draw the names",
+            Description: "Let SecretSanta randomly assign each participant a recipient while respecting the configured restrictions."
+        ),
+        (
+            Icon: "bi-envelope-heart",
+            Title: "Notify your participants",
+            Description: "Send personalized draw notification emails containing private invitation links."
+        ),
+        (
+            Icon: "bi-gift",
+            Title: "Enjoy the celebration",
+            Description: "Let everyone explore wishlists, prepare thoughtful gifts and enjoy the surprise."
+        )
+    };
+
+    var participantSteps = new[]
+    {
+        (
+            Icon: "bi-envelope-paper",
+            Title: "Open your invitation",
+            Description: "Use the private invitation link provided by your event organizer."
+        ),
+        (
+            Icon: "bi-card-checklist",
+            Title: "Create your wishlist",
+            Description: "Add gift ideas, descriptions and product links to help your Secret Santa."
+        ),
+        (
+            Icon: "bi-person-heart",
+            Title: "Discover your recipient",
+            Description: "After the draw, open your e-mail to discover your recipient and with your invitation link generated in your e-mail you can access your personal dashboard to discover your recipient wishlist."
+        ),
+        (
+            Icon: "bi-bag-heart",
+            Title: "Find the perfect gift",
+            Description: "Explore your recipient's wishlist and keep the event's gift budget in mind."
+        ),
+        (
+            Icon: "bi-stars",
+            Title: "Keep the surprise alive",
+            Description: "Keep your assignment secret and enjoy the gift exchange with everyone."
+        )
+    };
+
+    var faqs = new[]
+    {
+        (
+            Question: "Is SecretSanta free to use?",
+            Answer: "Yes. SecretSanta is currently free and always will remain free! So feel free to use it however you like!"
+        ),
+        (
+            Question: "Do participants need an account?",
+            Answer: "No. Only organizers need an account to manage events. Participants can access their personal dashboard using a private invitation link, this link you can obtain it via e-mail or the organizer sent you dicrectly the link."
+        ),
+        (
+            Question: "How many participants do I need?",
+            Answer: "The minimum participant requirement can be configured between 6 and 50 when creating an event. The event must meet its configured minimum before the draw can take place."
+        ),
+        (
+            Question: "Can couples be prevented from drawing each other?",
+            Answer: "Yes. Organizers can configure partner restrictions when managing participants."
+        ),
+        (
+            Question: "Can I draw names again?",
+            Answer: "Yes. Organizers can perform another draw, provided a valid assignment is possible under the existing restrictions."
+        ),
+        (
+            Question: "How do wishlists work?",
+            Answer: "Participants can add gift ideas, descriptions and product links to their personal wishlist. Their assigned Secret Santa can use these ideas when choosing a gift."
+        ),
+        (
+            Question: "Which currencies are supported?",
+            Answer: "SecretSanta supports 29 currencies, including EUR, USD, GBP, TRY, JPY and CHF. The organizer selects the event currency. Budgets are not automatically converted."
+        ),
+        (
+            Question: "What happens if my invitation expires?",
+            Answer: "Invitation links are valid for 7 days unless revoked earlier. Contact your organizer to request a new invitation link."
+        ),
+        (
+            Question: "What if I haven't received my notification email?",
+            Answer: "Check your spam or junk folder. If you still cannot find the email, contact your event organizer."
+        ),
+        (
+            Question: "Can I change the appearance of SecretSanta?",
+            Answer: "Yes. Choose between Christmas Classic, Evergreen, Winter Wonderland and Candy Cane. You can also enable dark mode independently of your selected theme."
+        ),
+        (
+            Question: "Can I delete my event?",
+            Answer: "Yes. Organizers can permanently delete their events. Associated participants, wishlists, invitation links and draw results will also be removed."
+        ),
+        (
+            Question: "How is my personal information used?",
+            Answer: "SecretSanta uses personal information to provide account management, event organization, invitations and notification features. Read our Privacy Policy for more information."
+        )
+    };
+}
+
+<div class="santa-policy-page">
+
+    <!-- Page header -->
+    <header class="santa-policy-header">
+
+        <div class="santa-policy-header-icon">
+            <i class="bi bi-book"
+               aria-hidden="true"></i>
+        </div>
+
+        <span class="santa-eyebrow">
+            Quickguide
+        </span>
+
+        <h1>A little mystery. A lot of magic.</h1>
+
+        <p>
+            Everything you need to know about organizing
+            and participating in a Secret Santa gift exchange.
+        </p>
+
+    </header>
+
+    <div class="santa-policy-sections">
+
+        <!-- How it works -->
+        <section class="santa-policy-card">
+
+            <div class="santa-policy-card-heading">
+
+                <div class="santa-policy-icon">
+                    <i class="bi bi-signpost-split"
+                       aria-hidden="true"></i>
+                </div>
+
+                <div>
+                    <span class="santa-policy-section-number">
+                        GETTING STARTED
+                    </span>
+
+                    <h2>How it works</h2>
+                </div>
+
+            </div>
+
+            <div class="santa-policy-content">
+
+                <p>
+                    Choose your role to discover how
+                    SecretSanta works for you.
+                </p>
+
+                <!-- Role selection -->
+                <ul class="nav nav-pills nav-fill gap-2 mb-4"
+                    id="faqRoleTabs"
+                    role="tablist">
+
+                    <li class="nav-item" role="presentation">
+
+                        <button class="nav-link active santa-faq-tab"
+                                id="organizer-tab"
+                                data-bs-toggle="pill"
+                                data-bs-target="#organizer-panel"
+                                type="button"
+                                role="tab"
+                                aria-controls="organizer-panel"
+                                aria-selected="true">
+
+                            <i class="bi bi-people me-2"
+                               aria-hidden="true"></i>
+
+                            I'm an organizer
+
+                        </button>
+
+                    </li>
+
+                    <li class="nav-item" role="presentation">
+
+                        <button class="nav-link santa-faq-tab"
+                                id="participant-tab"
+                                data-bs-toggle="pill"
+                                data-bs-target="#participant-panel"
+                                type="button"
+                                role="tab"
+                                aria-controls="participant-panel"
+                                aria-selected="false">
+
+                            <i class="bi bi-gift me-2"
+                               aria-hidden="true"></i>
+
+                            I'm a participant
+
+                        </button>
+
+                    </li>
+
+                </ul>
+
+                <div class="tab-content">
+
+                    <!-- Organizer instructions -->
+                    <div class="tab-pane fade show active"
+                         id="organizer-panel"
+                         role="tabpanel"
+                         aria-labelledby="organizer-tab"
+                         tabindex="0">
+
+                        <div class="d-flex flex-column gap-3">
+
+                            @for (int i = 0; i < organizerSteps.Length; i++)
+                            {
+                                var step = organizerSteps[i];
+
+                                <div class="santa-benefit">
+
+                                    <div class="santa-benefit-icon">
+                                        <i class="bi @step.Icon"
+                                           aria-hidden="true"></i>
+                                    </div>
+
+                                    <div>
+
+                                        <span class="santa-step-number">
+                                            STEP @(i + 1)
+                                        </span>
+
+                                        <h3 class="h6 mt-1 mb-1">
+                                            @step.Title
+                                        </h3>
+
+                                        <p class="mb-0">
+                                            @step.Description
+                                        </p>
+
+                                    </div>
+
+                                </div>
+                            }
+
+                        </div>
+
+                    </div>
+
+                    <!-- Participant instructions -->
+                    <div class="tab-pane fade"
+                         id="participant-panel"
+                         role="tabpanel"
+                         aria-labelledby="participant-tab"
+                         tabindex="0">
+
+                        <div class="d-flex flex-column gap-3">
+
+                            @for (int i = 0; i < participantSteps.Length; i++)
+                            {
+                                var step = participantSteps[i];
+                                <div class="santa-benefit">
+                                    <div class="santa-benefit-icon">
+                                        <i class="bi @step.Icon"
+                                           aria-hidden="true"></i>
+                                    </div>
+                                    <div>
+
+                                        <span class="santa-step-number">
+                                            STEP @(i + 1)
+                                        </span>
+
+                                        <h3 class="h6 mt-1 mb-1">
+                                            @step.Title
+                                        </h3>
+
+                                        <p class="mb-0">
+                                            @step.Description
+                                        </p>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Frequently asked questions -->
+        <section class="santa-policy-card">
+
+            <div class="santa-policy-card-heading">
+
+                <div class="santa-policy-icon">
+                    <i class="bi bi-chat-square-text"
+                       aria-hidden="true"></i>
+                </div>
+
+                <div>
+                    <span class="santa-policy-section-number">
+                        GOOD TO KNOW
+                    </span>
+
+                    <h2>Frequently asked questions</h2>
+                </div>
+
+            </div>
+
+            <div class="santa-policy-content">
+
+                <p>
+                    A few answers to make your Secret Santa
+                    experience even easier.
+                </p>
+
+                <div class="accordion santa-faq-accordion"
+                     id="faqAccordion">
+
+                    @for (int i = 0; i < faqs.Length; i++)
+                    {
+                        var faq = faqs[i];
+                        var headingId = $"faqHeading{i}";
+                        var collapseId = $"faqCollapse{i}";
+
+                        <div class="accordion-item">
+
+                            <h3 class="accordion-header"
+                                id="@headingId">
+
+                                <button class="accordion-button collapsed"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#@collapseId"
+                                        aria-expanded="false"
+                                        aria-controls="@collapseId">
+
+                                    @faq.Question
+
+                                </button>
+
+                            </h3>
+
+                            <div id="@collapseId"
+                                 class="accordion-collapse collapse"
+                                 aria-labelledby="@headingId"
+                                 data-bs-parent="#faqAccordion">
+
+                                <div class="accordion-body">
+
+                                    <p class="mb-0">
+                                        @faq.Answer
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    }
+
+                </div>
+
+                <div class="mt-4">
+
+                    <a asp-area=""
+                       asp-controller="Home"
+                       asp-action="Privacy"
+                       class="btn btn-outline-success">
+
+                        <i class="bi bi-shield-check me-2"
+                           aria-hidden="true"></i>
+
+                        Read our Privacy Policy
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Call to action -->
+        <section class="santa-bottom-cta text-center">
+
+            <div class="santa-cta-decoration"
+                 aria-hidden="true">
+                ✦ &#127873; ✦
+            </div>
+
+            <h2>Ready to make giving magical?</h2>
+
+            <p class="mb-4">
+                Every great Secret Santa begins
+                with one little idea.
+            </p>
+
+            @if (isAuthenticated)
+            {
+                <a asp-area=""
+                   asp-controller="Events"
+                   asp-action="Index"
+                   class="btn btn-success btn-lg santa-hero-button">
+
+                    <i class="bi bi-calendar-heart me-2"
+                       aria-hidden="true"></i>
+
+                    Explore my events
+
+                </a>
+            }
+            else
+            {
+                <a asp-area="Identity"
+                   asp-page="/Account/Register"
+                   class="btn btn-success btn-lg santa-hero-button">
+
+                    <i class="bi bi-gift me-2"
+                       aria-hidden="true"></i>
+
+                    Start your Secret Santa
+
+                </a>
+            }
+
+        </section>
+
+    </div>
+
+    <!-- Return to homepage -->
+    <div class="santa-policy-footer">
+
+        <a asp-area=""
+           asp-controller="Home"
+           asp-action="Index">
+
+            <i class="bi bi-arrow-left"
+               aria-hidden="true"></i>
+
+            Back to home
+
+        </a>
+
+    </div>
+
+</div>

@@ -1,39 +1,206 @@
-﻿@using SecretSanta.Models;
+﻿@using SecretSanta.Models
+@using SecretSanta.Helpers
 @using Microsoft.AspNetCore.Identity
+
 @inject SignInManager<ApplicationUser> SignInManager
 @inject UserManager<ApplicationUser> UserManager
 
+@{
+    var currentUser = SignInManager.IsSignedIn(User)
+        ? await UserManager.GetUserAsync(User)
+        : null;
+}
+
 <ul class="navbar-nav santa-account-links">
-    @if (SignInManager.IsSignedIn(User))
+
+    @if (currentUser != null)
+    {
+        var displayName =
+            string.IsNullOrWhiteSpace(currentUser.DisplayName)
+                ? currentUser.UserName ?? "My account"
+                : currentUser.DisplayName;
+
+        var initials = AvatarHelper.GetInitials(
+            currentUser.DisplayName,
+            currentUser.UserName ?? currentUser.Email);
+
+        var hasProfilePicture =
+            !string.IsNullOrWhiteSpace(
+                currentUser.ProfilePicturePath);
+
+        var pictureUrl = Url.Action(
+            "Current",
+            "ProfilePicture",
+            new { area = "" });
+
+        <li class="nav-item dropdown santa-account-dropdown">
+
+            <!-- Account button -->
+
+            <button type="button" id="accountDropdown" class="btn santa-account-toggle dropdown-toggle"
+                    data-bs-toggle="dropdown" aria-expanded="false" aria-label="Open account menu">
+
+                <span class="santa-account-avatar" aria-hidden="true">
+
+                    <span>@initials</span>
+
+                    @if (hasProfilePicture)
+                    {
+                        <img src="@pictureUrl" alt="" onerror="this.hidden = true;" />
+                    }
+
+                </span>
+
+                <span class="santa-account-name">
+                    @displayName
+                </span>
+
+            </button>
+
+            <!-- Dropdown menu -->
+
+            <ul class="dropdown-menu dropdown-menu-lg-end santa-account-menu" aria-labelledby="accountDropdown">
+
+                <!-- Account identity -->
+
+                <li class="santa-account-menu-header">
+
+                    <span class="santa-account-avatar santa-account-avatar-large" aria-hidden="true">
+
+                        <span>@initials</span>
+
+                        @if (hasProfilePicture)
+                        {
+                            <img src="@pictureUrl" alt="" onerror="this.hidden = true;" />
+                        }
+
+                    </span>
+
+                    <div class="santa-account-identity">
+
+                        <strong>@displayName</strong>
+
+                        <span>@currentUser.Email</span>
+
+                    </div>
+
+                </li>
+
+                <li>
+                    <hr class="dropdown-divider" />
+                </li>
+
+                <!-- Profile -->
+
+                <li>
+                    <a class="dropdown-item santa-account-item" asp-area="Identity" asp-page="/Account/Manage/Index">
+
+                        <i class="bi bi-person" aria-hidden="true"></i>
+
+                        <span>My profile</span>
+
+                    </a>
+                </li>
+
+                <!-- Email -->
+
+                <li>
+                    <a class="dropdown-item santa-account-item" asp-area="Identity" asp-page="/Account/Manage/Email">
+
+                        <i class="bi bi-envelope" aria-hidden="true"></i>
+
+                        <span>Email settings</span>
+
+                    </a>
+                </li>
+
+                <!-- Password -->
+
+                <li>
+                    <a class="dropdown-item santa-account-item" asp-area="Identity"
+                       asp-page="/Account/Manage/ChangePassword">
+
+                        <i class="bi bi-lock" aria-hidden="true"></i>
+
+                        <span>Change password</span>
+
+                    </a>
+                </li>
+
+                <!-- Privacy -->
+
+                <li>
+                    <a class="dropdown-item santa-account-item" asp-area="Identity" asp-page="/Account/Manage/PersonalData">
+
+                        <i class="bi bi-shield-check" aria-hidden="true"></i>
+
+                        <span>Privacy &amp; personal data</span>
+
+                    </a>
+                </li>
+
+                <li>
+                    <hr class="dropdown-divider" />
+                </li>
+
+                <!-- Logout -->
+
+                <li>
+
+                    <form asp-area="Identity" asp-page="/Account/Logout"
+                          asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })" method="post"
+                          class="santa-account-logout-form">
+
+                        <button type="submit" class="dropdown-item santa-account-item santa-account-signout">
+
+                            <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+
+                            <span>Sign out</span>
+
+                        </button>
+
+                    </form>
+
+                </li>
+
+            </ul>
+
+        </li>
+    }
+    else if (SignInManager.IsSignedIn(User))
     {
         <li class="nav-item">
-            <a class="nav-link santa-account-greeting" asp-area="Identity" asp-page="/Account/Manage/Index"
-               title="Manage your account">
-                <span class="santa-avatar" aria-hidden="true">
-                    <i class="bi bi-person-fill"></i>
-                </span>
-            </a>
-        </li>
-        <li class="nav-item">
-            <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout"
+            <form asp-area="Identity" asp-page="/Account/Logout"
                   asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })" method="post">
+
                 <button type="submit" class="btn santa-logout-btn">
-                    Logout
+                    Sign out
                 </button>
+
             </form>
         </li>
     }
     else
     {
         <li class="nav-item">
+
             <a class="nav-link santa-register-link" asp-area="Identity" asp-page="/Account/Register">
+
                 Register
+
             </a>
+
         </li>
+
         <li class="nav-item">
+
             <a class="btn santa-login-btn" asp-area="Identity" asp-page="/Account/Login">
+
                 Login
+
             </a>
+
         </li>
     }
+
 </ul>

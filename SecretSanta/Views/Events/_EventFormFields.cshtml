@@ -1,0 +1,102 @@
+@model SecretSanta.Models.Event
+@using SecretSanta.Helpers
+
+<div asp-validation-summary="ModelOnly" class="santa-validation-summary" role="alert"></div>
+
+<div class="santa-form-section-heading">
+    <i class="bi bi-calendar-heart" aria-hidden="true"></i>
+    <h3>About your event</h3>
+</div>
+
+<div class="santa-form-grid">
+
+    <div class="santa-form-field santa-form-field-wide">
+        <label asp-for="Name" class="form-label">
+            <i class="bi bi-pencil me-2" aria-hidden="true"></i>
+            Event name
+        </label>
+        <input asp-for="Name" class="form-control" autocomplete="off" />
+        <span asp-validation-for="Name" class="santa-field-validation"></span>
+    </div>
+
+    <div class="santa-form-field santa-form-field-wide">
+        <label asp-for="Description" class="form-label">
+            <i class="bi bi-card-text me-2" aria-hidden="true"></i>
+            Description
+        </label>
+        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Description" class="santa-field-validation"></span>
+    </div>
+
+    <div class="santa-form-field">
+        <label asp-for="EventDate" class="form-label">
+            <i class="bi bi-calendar-event me-2" aria-hidden="true"></i>
+            Event date
+        </label>
+        <input asp-for="EventDate" class="form-control" />
+        <span asp-validation-for="EventDate" class="santa-field-validation"></span>
+    </div>
+
+    <div class="santa-form-field">
+        <label asp-for="MinParticipants" class="form-label">
+            <i class="bi bi-people me-2" aria-hidden="true"></i>
+            Minimum participants
+        </label>
+        <input asp-for="MinParticipants" class="form-control" />
+        <span asp-validation-for="MinParticipants" class="santa-field-validation"></span>
+    </div>
+
+    <div class="santa-form-field">
+        <label asp-for="Budget" class="form-label">
+            <i class="bi bi-cash-coin me-2" aria-hidden="true"></i>
+            Gift budget
+        </label>
+        <input asp-for="Budget" class="form-control" />
+        <span asp-validation-for="Budget" class="santa-field-validation"></span>
+    </div>
+
+    <div class="santa-form-field">
+        <label asp-for="Currency" class="form-label">
+            <i class="bi bi-currency-exchange me-2" aria-hidden="true"></i>
+            Currency
+        </label>
+
+        <select asp-for="Currency" asp-items="@(CurrencyHelper.SupportedCurrencies
+                .Select(c => new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem
+                {
+                    Value = c.Key,
+                    Text = c.Key + " — " + c.Value
+                }))" class="form-select">
+        </select>
+
+        <span asp-validation-for="Currency" class="santa-field-validation"></span>
+    </div>
+
+</div>
+
+<div class="santa-form-section-heading santa-organizer-heading">
+    <i class="bi bi-person-badge" aria-hidden="true"></i>
+    <h3>Organizer information</h3>
+</div>
+
+<div class="santa-form-grid">
+
+    <div class="santa-form-field">
+        <label asp-for="OrganizerName" class="form-label">
+            <i class="bi bi-person me-2" aria-hidden="true"></i>
+            Organizer name
+        </label>
+        <input asp-for="OrganizerName" class="form-control" autocomplete="name" />
+        <span asp-validation-for="OrganizerName" class="santa-field-validation"></span>
+    </div>
+
+    <div class="santa-form-field">
+        <label asp-for="OrganizerEmail" class="form-label">
+            <i class="bi bi-envelope me-2" aria-hidden="true"></i>
+            Organizer email
+        </label>
+        <input asp-for="OrganizerEmail" class="form-control" autocomplete="email" />
+        <span asp-validation-for="OrganizerEmail" class="santa-field-validation"></span>
+    </div>
+
+</div>

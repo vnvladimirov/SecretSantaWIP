@@ -572,10 +572,7 @@
 }
 
 
-/* ========================================
-   EMAIL - MOBILE
-   ======================================== */
-
+/* <---EMAIL - MOBILE---> */
 @media (max-width: 575.98px) {
 
     .santa-manage-email-section {
@@ -593,7 +590,7 @@
     }
 
 }
-
+/* <--- Password View Icon ----> */
 .santa-password-info {
     margin-bottom: 1.75rem;
 }
@@ -663,4 +660,193 @@
 
 .santa-password-toggle[aria-pressed="true"] {
     color: var(--santa-green-dark);
+}
+
+
+/* <!---Privacy Account info ---> */
+.santa-privacy-info {
+    margin-bottom: 1.5rem;
+}
+
+.santa-privacy-info > i {
+    font-size: 1.5rem;
+}
+
+.santa-privacy-info-title {
+    margin: 0 0 0.35rem;
+    color: inherit;
+    font-size: 0.95rem;
+    font-weight: 750;
+}
+
+.santa-personal-data-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+.santa-data-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    min-width: 0;
+    padding: 1.5rem;
+
+    background-color: var(--santa-surface-alt);
+    border: 1px solid var(--santa-border);
+    border-radius: 18px;
+}
+
+.santa-data-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.santa-data-card-heading h3 {
+    margin: 0;
+    color: var(--santa-text);
+    font-size: 1.1rem;
+    font-weight: 750;
+}
+
+.santa-data-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 52px;
+    height: 52px;
+
+    background-color: var(--santa-green-soft);
+    color: var(--santa-green-dark);
+
+    border-radius: 15px;
+    font-size: 1.4rem;
+}
+
+.santa-data-description {
+    margin: 0;
+    color: var(--santa-muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.santa-data-card form {
+    margin: 0;
+}
+
+.santa-data-card .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+
+    min-height: 44px;
+    font-size: 0.9rem;
+    font-weight: 650;
+}
+
+.santa-privacy-link {
+    color: var(--santa-green-dark);
+    background-color: var(--santa-green-soft);
+    border: 1px solid var(--santa-green-border);
+}
+
+.santa-privacy-link:hover,
+.santa-privacy-link:focus-visible {
+    color: var(--santa-green-dark);
+    background-color: var(--santa-surface);
+    border-color: var(--santa-green);
+}
+
+/* Danger zone */
+
+.santa-data-danger {
+    background-color: var(--santa-danger-soft);
+    border-color: var(--santa-danger-border);
+}
+
+.santa-danger-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    color: var(--santa-danger-text);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.santa-data-icon-danger {
+    background-color: var(--santa-surface);
+    color: var(--santa-danger-text);
+    border: 1px solid var(--santa-danger-border);
+}
+
+/* Privacy - mobile */
+
+@media (max-width: 575.98px) {
+
+    .santa-data-card {
+        padding: 1rem;
+    }
+
+    .santa-data-card-heading {
+        gap: 0.75rem;
+    }
+
+    .santa-data-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 1.2rem;
+    }
+
+    .santa-data-card form,
+    .santa-data-card .btn {
+        width: 100%;
+    }
+}
+
+/* <----- Profile Avatar UI Improvement ----> */
+.santa-profile-avatar-frame {
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.santa-profile-avatar-frame > img {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+.santa-profile-avatar-frame > img[hidden] {
+    display: none;
+}
+
+.santa-profile-avatar-frame > span {
+    line-height: 1;
+    user-select: none;
+}
+
+.santa-avatar-description {
+    max-width: 420px;
+    line-height: 1.7;
+}
+
+@media (max-width: 575.98px) {
+
+    .santa-profile-avatar-frame {
+        font-size: 2.25rem;
+    }
 }

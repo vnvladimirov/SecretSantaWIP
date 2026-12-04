@@ -23,6 +23,12 @@ public class HomeController : Controller
         return View();
     }
 
+    [Microsoft.AspNetCore.Authorization.AllowAnonymous]
+    public IActionResult FAQ()
+    {
+        return View();
+    }
+
     public IActionResult Status(int code)
     {
         Response.StatusCode = code;

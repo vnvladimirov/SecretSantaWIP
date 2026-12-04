@@ -1088,3 +1088,604 @@ footer.footer {
     }
 }
 
+
+/* ========================================
+   PRIVACY POLICY
+   ======================================== */
+
+.santa-policy-page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1rem 0 3rem;
+}
+
+.santa-policy-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+
+    margin-bottom: 1.5rem;
+    padding: clamp(2rem, 5vw, 3.5rem);
+
+    background: linear-gradient(
+        135deg,
+        var(--santa-surface-alt),
+        var(--santa-hero-end)
+    );
+
+    border: 1px solid var(--santa-border);
+    border-radius: 28px;
+    text-align: center;
+}
+
+.santa-policy-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 80px;
+    height: 80px;
+
+    background-color: var(--santa-green-soft);
+    color: var(--santa-green-dark);
+
+    border: 1px solid var(--santa-green-border);
+    border-radius: 24px;
+    font-size: 2.5rem;
+}
+
+.santa-policy-header h1 {
+    margin: 0;
+
+    color: var(--santa-text);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 850;
+    letter-spacing: -0.045em;
+    line-height: 1.15;
+}
+
+.santa-policy-header p {
+    max-width: 600px;
+    margin: 0;
+
+    color: var(--santa-muted);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.santa-policy-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.santa-policy-card {
+    padding: clamp(1.25rem, 4vw, 2rem);
+
+    background-color: var(--santa-surface);
+    border: 1px solid var(--santa-border);
+    border-radius: 22px;
+
+    box-shadow: 0 6px 24px
+        rgba(var(--santa-shadow-rgb), 0.04);
+}
+
+.santa-policy-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    margin-bottom: 1.25rem;
+    padding-bottom: 1.25rem;
+
+    border-bottom: 1px solid var(--santa-border);
+}
+
+.santa-policy-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 56px;
+    height: 56px;
+
+    background-color: var(--santa-green-soft);
+    color: var(--santa-green-dark);
+
+    border-radius: 17px;
+    font-size: 1.5rem;
+}
+
+.santa-policy-section-number {
+    display: block;
+    margin-bottom: 0.3rem;
+
+    color: var(--santa-muted);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+
+.santa-policy-card-heading h2 {
+    margin: 0;
+    color: var(--santa-text);
+    font-size: 1.3rem;
+    font-weight: 750;
+}
+
+.santa-policy-content {
+    color: var(--santa-muted);
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+.santa-policy-content p {
+    margin: 0 0 1rem;
+}
+
+.santa-policy-content p:last-child {
+    margin-bottom: 0;
+}
+
+.santa-policy-content ul {
+    margin: 0 0 1rem;
+    padding-left: 1.25rem;
+}
+
+.santa-policy-content li {
+    padding-left: 0.25rem;
+    margin-bottom: 0.6rem;
+}
+
+.santa-policy-content li:last-child {
+    margin-bottom: 0;
+}
+
+.santa-policy-content li::marker {
+    color: var(--santa-green);
+}
+
+.santa-policy-content strong {
+    color: var(--santa-text);
+    font-weight: 700;
+}
+
+.santa-policy-content .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+
+    margin-top: 0.5rem;
+}
+
+.santa-policy-footer {
+    display: flex;
+    justify-content: center;
+    padding-top: 2rem;
+}
+
+.santa-policy-footer a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+
+    color: var(--santa-green-dark);
+    font-weight: 650;
+    font-size: 0.9rem;
+}
+
+.santa-policy-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Privacy policy - mobile */
+
+@media (max-width: 575.98px) {
+
+    .santa-policy-page {
+        padding-top: 0;
+        padding-bottom: 2rem;
+    }
+
+    .santa-policy-header {
+        padding: 1.75rem 1rem;
+        border-radius: 22px;
+    }
+
+    .santa-policy-header-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 18px;
+        font-size: 2rem;
+    }
+
+    .santa-policy-card {
+        border-radius: 18px;
+    }
+
+    .santa-policy-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 13px;
+        font-size: 1.2rem;
+    }
+
+    .santa-policy-card-heading {
+        gap: 0.75rem;
+    }
+
+    .santa-policy-card-heading h2 {
+        font-size: 1.1rem;
+    }
+
+    .santa-policy-content {
+        font-size: 0.9rem;
+    }
+
+    .santa-policy-content .btn {
+        width: 100%;
+    }
+}
+
+/* ========================================
+   ACCOUNT DROPDOWN
+   ======================================== */
+
+.santa-account-dropdown {
+    position: relative;
+    min-width: 0;
+}
+
+.santa-account-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+
+    min-height: 48px;
+    max-width: 240px;
+    padding: 0.35rem 0.75rem 0.35rem 0.4rem;
+
+    color: var(--santa-navbar-text);
+    background-color:
+        rgba(var(--santa-navbar-text-rgb), 0.12);
+
+    border: 1px solid
+        rgba(var(--santa-navbar-text-rgb), 0.35);
+
+    border-radius: 14px;
+    font-size: 0.9rem;
+    font-weight: 650;
+}
+
+.santa-account-toggle:hover,
+.santa-account-toggle:focus,
+.santa-account-toggle:active,
+.santa-account-toggle.show {
+    color: var(--santa-navbar-text);
+
+    background-color:
+        rgba(var(--santa-navbar-text-rgb), 0.22);
+
+    border-color: var(--santa-yellow);
+    transform: none;
+}
+
+.santa-account-toggle::after {
+    flex-shrink: 0;
+    margin-left: 0.15rem;
+}
+
+.santa-account-name {
+    min-width: 0;
+    max-width: 150px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Account avatar */
+
+.santa-account-avatar {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 36px;
+    height: 36px;
+
+    overflow: hidden;
+    border-radius: 50%;
+
+    background-color: var(--santa-yellow);
+    color: var(--santa-text-on-accent);
+
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.santa-account-avatar img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+.santa-account-avatar img[hidden] {
+    display: none;
+}
+
+.santa-account-avatar-large {
+    width: 52px;
+    height: 52px;
+
+    background-color: var(--santa-green-soft);
+    color: var(--santa-green-dark);
+
+    font-size: 1.15rem;
+}
+
+/* Dropdown container */
+
+.santa-account-menu {
+    width: 290px;
+    max-width: calc(100vw - 2rem);
+
+    margin-top: 0.75rem !important;
+    padding: 0.5rem;
+
+    background-color: var(--santa-surface);
+    border: 1px solid var(--santa-border);
+    border-radius: 18px;
+
+    box-shadow: 0 12px 32px
+        rgba(var(--santa-shadow-rgb), 0.16);
+}
+
+/* Account identity */
+
+.santa-account-menu-header {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+
+    padding: 0.75rem;
+}
+
+.santa-account-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+
+    flex: 1;
+    min-width: 0;
+}
+
+.santa-account-identity strong {
+    color: var(--santa-text);
+    font-size: 0.95rem;
+    font-weight: 750;
+
+    overflow-wrap: anywhere;
+}
+
+.santa-account-identity > span {
+    color: var(--santa-muted);
+    font-size: 0.78rem;
+
+    overflow-wrap: anywhere;
+}
+
+.santa-account-menu .dropdown-divider {
+    margin: 0.5rem 0;
+    border-color: var(--santa-border);
+}
+
+/* Dropdown navigation items */
+
+.santa-account-item {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+
+    width: 100%;
+    padding: 0.8rem 0.75rem;
+
+    color: var(--santa-text);
+    background-color: transparent;
+
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    white-space: normal;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.santa-account-item > i {
+    width: 20px;
+    flex-shrink: 0;
+
+    color: var(--santa-muted);
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+.santa-account-item:hover,
+.santa-account-item:focus,
+.santa-account-item:active {
+    background-color: var(--santa-green-soft);
+    color: var(--santa-green-dark);
+}
+
+.santa-account-item:hover > i,
+.santa-account-item:focus > i,
+.santa-account-item:active > i {
+    color: var(--santa-green-dark);
+}
+
+.santa-account-item:focus-visible {
+    outline: 2px solid var(--santa-green-dark);
+    outline-offset: -2px;
+}
+
+/* Sign out */
+
+.santa-account-logout-form {
+    margin: 0;
+}
+
+.santa-account-signout,
+.santa-account-signout > i {
+    color: var(--santa-danger-text);
+}
+
+.santa-account-signout:hover,
+.santa-account-signout:focus,
+.santa-account-signout:active {
+    background-color: var(--santa-danger-soft);
+    color: var(--santa-danger-text);
+}
+
+.santa-account-signout:hover > i,
+.santa-account-signout:focus > i,
+.santa-account-signout:active > i {
+    color: var(--santa-danger-text);
+}
+
+/* Account dropdown - responsive */
+
+@media (max-width: 991.98px) {
+
+    .santa-account-dropdown {
+        width: 100%;
+    }
+
+    .santa-account-toggle {
+        max-width: 100%;
+        justify-content: flex-start;
+    }
+
+    .santa-account-name {
+        max-width: 200px;
+    }
+
+    .santa-account-menu {
+        width: min(320px, 100%);
+        max-width: 100%;
+
+        margin-top: 0.5rem !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+
+    .santa-account-toggle {
+        width: 100%;
+    }
+
+    .santa-account-name {
+        flex: 1;
+        max-width: none;
+        text-align: left;
+    }
+
+    .santa-account-menu {
+        width: 100%;
+    }
+}
+/* <---- FAQ ----> */
+.santa-faq-tab {
+    color: var(--santa-green-dark);
+    background: var(--santa-green-soft);
+    border: 1px solid var(--santa-green-border);
+    border-radius: 12px !important;
+    padding: 0.85rem 1rem;
+    font-weight: 650;
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.santa-faq-tab:hover {
+    color: var(--santa-green-dark);
+    background: var(--santa-surface-alt);
+}
+
+.nav-pills .santa-faq-tab.active {
+    color: var(--santa-text-on-accent);
+    background: var(--santa-green);
+    border-color: var(--santa-green);
+}
+
+.santa-faq-accordion {
+    --bs-accordion-color: var(--santa-text);
+    --bs-accordion-bg: var(--santa-surface);
+    --bs-accordion-border-color: var(--santa-border);
+    --bs-accordion-btn-color: var(--santa-text);
+    --bs-accordion-btn-bg: var(--santa-surface-alt);
+    --bs-accordion-active-color: var(--santa-green-dark);
+    --bs-accordion-active-bg: var(--santa-green-soft);
+    --bs-accordion-btn-focus-box-shadow: none;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.santa-faq-accordion .accordion-item {
+    border: 1px solid var(--santa-border);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.santa-faq-accordion .accordion-button {
+    padding: 1.1rem 1.25rem;
+    font-size: 0.95rem;
+    font-weight: 650;
+    line-height: 1.5;
+}
+
+.santa-faq-accordion .accordion-button:focus-visible,
+.santa-faq-tab:focus-visible {
+    outline: 2px solid var(--santa-green);
+    outline-offset: -3px;
+}
+
+.santa-faq-accordion .accordion-button:not(.collapsed) {
+    box-shadow: none;
+}
+
+.santa-faq-accordion .accordion-button::after {
+    background-image: none;
+    content: "+";
+    color: var(--santa-green-dark);
+    font-size: 1.35rem;
+    font-weight: 500;
+    text-align: center;
+    line-height: 1;
+    transform: none;
+}
+
+.santa-faq-accordion .accordion-button:not(.collapsed)::after {
+    content: "−";
+    transform: none;
+}
+
+.santa-faq-accordion .accordion-body {
+    color: var(--santa-muted);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    padding: 1.25rem;
+}

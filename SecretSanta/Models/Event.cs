@@ -1,6 +1,8 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.AspNetCore.Identity;
+using SecretSanta.Helpers;
+
 namespace SecretSanta.Models;
 
 public class Event
@@ -21,6 +23,15 @@ public class Event
     [Range(0.0, 100000.0, ErrorMessage = "The gift budget must be between 0 and 100000.")]
     [Display(Name = "Gift budget")]
     public decimal Budget { get; set; }
+    [Required]
+    [MaxLength(3)]
+    [RegularExpression(@"^[A-Z]{3}$",
+    ErrorMessage = "Please select a valid currency.")]
+    [Display(Name = "Currency")]
+    public string Currency { get; set; } = "EUR";
+    [NotMapped]
+    public string FormattedBudget =>
+    CurrencyHelper.Format(Budget, Currency);
     [Required]
     [Range(6,50)]
     [Display(Name = "Minimum participants")]

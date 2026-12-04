@@ -113,7 +113,7 @@ public sealed class DrawNotificationService
                             : null,
                         assignment.Event.Name,
                         assignment.Event.EventDate,
-                        assignment.Event.Budget,
+                        assignment.Event.FormattedBudget,
                         assignment.Event.OrganizerName,
                         invitationUrl);
 

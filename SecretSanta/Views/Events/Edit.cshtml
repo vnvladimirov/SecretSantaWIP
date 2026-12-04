@@ -1,60 +1,66 @@
 @model SecretSanta.Models.Event
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Edit Event";
 }
 
-<h1>Edit Event</h1>
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/event-forms.css" asp-append-version="true" />
+}
 
-<form asp-action="Edit" method="post">
-    <input type="hidden" asp-for="Id" />
-    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="santa-event-form-page">
 
-    <div class="mb-3">
-        <label asp-for="Name" class="form-label"></label>
-        <input asp-for="Name" class="form-control" />
-        <span asp-validation-for="Name" class="text-danger"></span>
-    </div>
+    <header class="santa-form-heading">
+        <h1 class="santa-form-title mt-2">Edit your event</h1>
 
-    <div class="mb-3">
-        <label asp-for="Description" class="form-label"></label>
-        <input asp-for="Description" class="form-control" />
-        <span asp-validation-for="Description" class="text-danger"></span>
-    </div>
+        <p class="santa-form-intro">
+            Update your event information, gift budget
+            and organizer details.
+        </p>
+    </header>
 
-    <div class="mb-3">
-        <label asp-for="EventDate" class="form-label"></label>
-        <input asp-for="EventDate" class="form-control" />
-        <span asp-validation-for="EventDate" class="text-danger"></span>
-    </div>
+    <section class="card santa-event-form-card">
 
-    <div class="mb-3">
-        <label asp-for="Budget" class="form-label"></label>
-        <input asp-for="Budget" class="form-control" />
-        <span asp-validation-for="Budget" class="text-danger"></span>
-    </div>
+        <div class="santa-form-card-header">
 
-    <div class="mb-3">
-        <label asp-for="MinParticipants" class="form-label"></label>
-        <input asp-for="MinParticipants" class="form-control" />
-        <span asp-validation-for="MinParticipants" class="text-danger"></span>
-    </div>
+            <div class="santa-form-header-icon" aria-hidden="true">
+                <i class="bi bi-pencil-square"></i>
+            </div>
 
-    <div class="mb-3">
-        <label asp-for="OrganizerName" class="form-label"></label>
-        <input asp-for="OrganizerName" class="form-control" />
-        <span asp-validation-for="OrganizerName" class="text-danger"></span>
-    </div>
+            <div>
+                <h2>Event details</h2>
+                <p>Make changes to your Secret Santa celebration.</p>
+            </div>
 
-    <div class="mb-3">
-        <label asp-for="OrganizerEmail" class="form-label"></label>
-        <input asp-for="OrganizerEmail" class="form-control" />
-        <span asp-validation-for="OrganizerEmail" class="text-danger"></span>
-    </div>
+        </div>
 
-    <button type="submit" class="btn btn-primary">Save changes</button>
-    <a asp-action="Index" class="btn btn-secondary">Back to events</a>
-</form>
+        <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+
+            <input type="hidden" asp-for="Id" />
+
+            <div class="santa-form-card-body">
+                <partial name="_EventFormFields" model="Model" />
+            </div>
+
+            <div class="santa-form-card-footer">
+
+                <a asp-action="Index" class="btn btn-outline-success santa-form-back-button">
+                    <i class="bi bi-arrow-left me-2"></i>
+                    Back to events
+                </a>
+
+                <button type="submit" class="btn btn-success santa-form-submit-button">
+                    <i class="bi bi-check-circle me-2"></i>
+                    Save changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

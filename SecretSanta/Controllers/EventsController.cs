@@ -6,6 +6,7 @@ using SecretSanta.Data;
 using SecretSanta.Models;
 using SecretSanta.Services;
 using SecretSanta.Models.Enums;
+using SecretSanta.Helpers;
 
 namespace SecretSanta.Controllers;
 
@@ -38,19 +39,20 @@ public class EventsController(
     [HttpGet]
     public IActionResult Create()
     {
-        return View();
+        return View(new Event{Currency = "EUR"});
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(
-        [Bind("Name,Description,EventDate,Budget,MinParticipants,OrganizerName,OrganizerEmail")] Event model)
+        [Bind("Name,Description,EventDate,Budget,Currency,MinParticipants,OrganizerName,OrganizerEmail")] Event model)
     {
         if (model.EventDate.Date < DateTime.UtcNow.Date)
         {
             ModelState.AddModelError(nameof(model.EventDate), "The event date can't be in the past.");
         }
 
+        ValidateCurrency(model);
         if (!ModelState.IsValid)
         {
             return View(model);
@@ -119,13 +121,14 @@ public class EventsController(
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id,
-        [Bind("Id,Name,Description,EventDate,Budget,MinParticipants,OrganizerName,OrganizerEmail")] Event model)
+        [Bind("Id,Name,Description,EventDate,Budget,Currency,MinParticipants,OrganizerName,OrganizerEmail")] Event model)
     {
         if (id != model.Id)
         {
             return NotFound();
         }
-            
+
+        ValidateCurrency(model);
         if (!ModelState.IsValid)
         {
             return View(model);
@@ -144,6 +147,7 @@ public class EventsController(
         item.Description = model.Description;
         item.EventDate = model.EventDate;
         item.Budget = model.Budget;
+        item.Currency = model.Currency;
         item.MinParticipants = model.MinParticipants;
         item.OrganizerName = model.OrganizerName;
         item.OrganizerEmail = model.OrganizerEmail;
@@ -374,6 +378,22 @@ public class EventsController(
             nameof(Details),
             new { id });
     }
+    private void ValidateCurrency(Event model)
+    {
+        if (!CurrencyHelper.IsSupported(model.Currency))
+        {
+            ModelState.AddModelError(
+                nameof(model.Currency),
+                "Please select a supported currency.");
+        }
 
+        if ((model.Currency is "JPY" or "KRW") &&
+            model.Budget != decimal.Truncate(model.Budget))
+        {
+            ModelState.AddModelError(
+                nameof(model.Budget),
+                "The selected currency requires a whole-number budget.");
+        }
+    }
 
 }

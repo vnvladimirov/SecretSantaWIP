@@ -1,34 +1,309 @@
-﻿@{
+﻿
+@{
     ViewData["Title"] = "Privacy Policy";
 }
 
-<div class="container py-4">
-    <h1>@ViewData["Title"]</h1>
+<div class="santa-policy-page">
 
-    <p class="text-muted">
-        Secret Santa is a small hobby project. This page explains, in plain words,
-        what the application stores and why.
-    </p>
+    <!-- Privacy header -->
+    <header class="santa-policy-header">
 
-    <h2 class="h5 mt-4">What we store</h2>
-    <ul>
-        <li><strong>Organizers:</strong> the email address and password (stored as a secure hash) used to sign in.</li>
-        <li><strong>Events:</strong> the event details you enter, such as name, date, budget and organizer contact.</li>
-        <li><strong>Participants:</strong> the name and email address the organizer adds, optional partner links, wishlists and draw assignments.</li>
-        <li><strong>Invitations:</strong> only a hash of each invitation link, never the link itself.</li>
-    </ul>
+        <div class="santa-policy-header-icon">
+            <i class="bi bi-shield-check"
+               aria-hidden="true"></i>
+        </div>
 
-    <h2 class="h5 mt-4">Cookies</h2>
-    <p>
-        The site uses only the cookies it needs to work: one to keep organizers signed in,
-        one to keep participants signed in for a few hours after opening their invitation link,
-        and one for form protection. There are no advertising or tracking cookies.
-    </p>
+        <span class="santa-eyebrow">
+            PRIVACY &amp; TRANSPARENCY
+        </span>
 
-    <h2 class="h5 mt-4">Your data</h2>
-    <p>
-        Deleting a participant or an event permanently removes the related wishlists,
-        invitations and draw results. Participants should ask their event organizer
-        to remove their data.
-    </p>
+        <h1>Your privacy matters.</h1>
+
+        <p>
+            SecretSanta is a small hobby project.
+            Learn what information the application
+            stores, how it is used and how you
+            can manage it.
+        </p>
+
+    </header>
+
+    <div class="santa-policy-sections">
+
+        <!-- Information -->
+        <section class="santa-policy-card">
+
+            <div class="santa-policy-card-heading">
+                <div class="santa-policy-icon">
+                    <i class="bi bi-database"
+                       aria-hidden="true"></i>
+                </div>
+
+                <div>
+                    <span class="santa-policy-section-number">
+                        SECTION 01
+                    </span>
+
+                    <h2>Information we store</h2>
+                </div>
+            </div>
+
+            <div class="santa-policy-content">
+
+                <p>
+                    SecretSanta stores information
+                    used to provide its account and
+                    event management features.
+                </p>
+
+                <ul>
+                    <li>
+                        <strong>Organizers:</strong>
+                        account details, email addresses,
+                        password hashes, display names
+                        and optional profile pictures.
+                    </li>
+
+                    <li>
+                        <strong>Events:</strong>
+                        event names, descriptions, dates,
+                        budgets and organizer contact
+                        information.
+                    </li>
+
+                    <li>
+                        <strong>Participants:</strong>
+                        names, email addresses, optional
+                        partner links, wishlists and
+                        draw assignments.
+                    </li>
+
+                    <li>
+                        <strong>Invitations:</strong>
+                        invitation token hashes,
+                        expiration dates and
+                        revocation information.
+                    </li>
+
+                    <li>
+                        <strong>Notifications:</strong>
+                        email delivery statuses,
+                        notification attempts and
+                        recorded sending dates.
+                    </li>
+                </ul>
+
+            </div>
+
+        </section>
+
+        <!-- Information usage -->
+        <section class="santa-policy-card">
+
+            <div class="santa-policy-card-heading">
+
+                <div class="santa-policy-icon">
+                    <i class="bi bi-envelope-paper"
+                       aria-hidden="true"></i>
+                </div>
+
+                <div>
+                    <span class="santa-policy-section-number">
+                        SECTION 02
+                    </span>
+
+                    <h2>How we use your information</h2>
+                </div>
+
+            </div>
+
+            <div class="santa-policy-content">
+
+                <p>
+                    Information is used to provide
+                    SecretSanta's functionality,
+                    including:
+                </p>
+
+                <ul>
+                    <li>
+                        Creating and managing accounts.
+                    </li>
+
+                    <li>
+                        Organizing Secret Santa events
+                        and participants.
+                    </li>
+
+                    <li>
+                        Generating draw assignments
+                        and managing wishlists.
+                    </li>
+
+                    <li>
+                        Providing private participant
+                        invitation links.
+                    </li>
+
+                    <li>
+                        Sending account verification,
+                        password recovery and draw
+                        notification emails.
+                    </li>
+                </ul>
+
+                <p>
+                    Email delivery and website hosting
+                    involve external service providers.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Cookies -->
+        <section class="santa-policy-card">
+
+            <div class="santa-policy-card-heading">
+
+                <div class="santa-policy-icon">
+                    <i class="bi bi-cookie"
+                       aria-hidden="true"></i>
+                </div>
+
+                <div>
+                    <span class="santa-policy-section-number">
+                        SECTION 03
+                    </span>
+
+                    <h2>Cookies &amp; preferences</h2>
+                </div>
+
+            </div>
+
+            <div class="santa-policy-content">
+
+                <p>
+                    SecretSanta uses cookies to support
+                    essential application functionality.
+                </p>
+
+                <ul>
+                    <li>
+                        <strong>Authentication:</strong>
+                        keeps organizers and participants
+                        signed in.
+                    </li>
+
+                    <li>
+                        <strong>Form protection:</strong>
+                        helps protect form submissions
+                        against unauthorized requests.
+                    </li>
+
+                    <li>
+                        <strong>Appearance preferences:</strong>
+                        your selected theme and light or
+                        dark mode are saved locally
+                        in your browser.
+                    </li>
+                </ul>
+
+                <p>
+                    Appearance preferences can be
+                    changed at any time using the
+                    navigation bar.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Personal data -->
+        <section class="santa-policy-card">
+
+            <div class="santa-policy-card-heading">
+
+                <div class="santa-policy-icon">
+                    <i class="bi bi-person-lock"
+                       aria-hidden="true"></i>
+                </div>
+
+                <div>
+                    <span class="santa-policy-section-number">
+                        SECTION 04
+                    </span>
+
+                    <h2>Managing your data</h2>
+                </div>
+
+            </div>
+
+            <div class="santa-policy-content">
+
+                <p>
+                    Registered users can manage their
+                    personal account information through
+                    their account settings.
+                </p>
+
+                <ul>
+                    <li>
+                        Update profile information.
+                    </li>
+
+                    <li>
+                        Change email addresses
+                        and passwords.
+                    </li>
+
+                    <li>
+                        Download personal account data.
+                    </li>
+
+                    <li>
+                        Request permanent account deletion.
+                    </li>
+                </ul>
+
+                <p>
+                    Participants who wish to remove
+                    their event information should
+                    contact their event organizer.
+                </p>
+
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-area="Identity"
+                       asp-page="/Account/Manage/PersonalData"
+                       class="btn btn-success">
+
+                        <i class="bi bi-shield-check"
+                           aria-hidden="true"></i>
+
+                        Manage my personal data
+                    </a>
+                }
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- Return to homepage -->
+    <div class="santa-policy-footer">
+
+        <a asp-area=""
+           asp-controller="Home"
+           asp-action="Index">
+
+            <i class="bi bi-arrow-left"
+               aria-hidden="true"></i>
+
+            Back to home
+        </a>
+
+    </div>
+
 </div>

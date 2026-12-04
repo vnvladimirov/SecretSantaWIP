@@ -5,21 +5,118 @@
     ViewData["ActivePage"] = ManageNavPages.PersonalData;
 }
 
-<h3>@ViewData["Title"]</h3>
+<div class="santa-manage-section-header">
+    <h2 class="santa-manage-section-title">
+        Privacy &amp; Personal Data
+    </h2>
 
-<div class="row">
-    <div class="col-md-6">
-        <p>Your account contains personal data that you have given us. This page allows you to download or delete that data.</p>
+    <p class="santa-manage-section-description">
+        Manage your personal information and account privacy.
+    </p>
+</div>
+
+<div class="santa-manage-info santa-privacy-info">
+    <i class="bi bi-shield-check" aria-hidden="true"></i>
+
+    <div>
+        <h3 class="santa-privacy-info-title">
+            Your data. Your control.
+        </h3>
+
         <p>
-            <strong>Deleting this data will permanently remove your account, and this cannot be recovered.</strong>
-        </p>
-        <form id="download-data" asp-page="DownloadPersonalData" method="post">
-            <button class="btn btn-primary" type="submit">Download</button>
-        </form>
-        <p>
-            <a id="delete" asp-page="DeletePersonalData" class="btn btn-danger">Delete</a>
+            Manage your account information using
+            the options below.
         </p>
     </div>
+</div>
+
+<div class="santa-personal-data-grid">
+
+    <!-- Download personal data -->
+    <section class="santa-data-card">
+
+        <div class="santa-data-card-heading">
+            <div class="santa-data-icon">
+                <i class="bi bi-download" aria-hidden="true"></i>
+            </div>
+
+            <h3>Download your data</h3>
+        </div>
+
+        <p class="santa-data-description">
+            Download a copy of your personal account
+            information in JSON format.
+        </p>
+
+        <form id="download-data" asp-page="DownloadPersonalData" method="post">
+
+            <button type="submit" class="btn btn-success">
+
+                <i class="bi bi-download" aria-hidden="true"></i>
+
+                Download my data
+            </button>
+        </form>
+
+    </section>
+
+    <!-- Privacy policy -->
+    <section class="santa-data-card">
+
+        <div class="santa-data-card-heading">
+            <div class="santa-data-icon">
+                <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+            </div>
+
+            <h3>Privacy policy</h3>
+        </div>
+
+        <p class="santa-data-description">
+            Learn what information SecretSanta
+            stores and why.
+        </p>
+
+        <a asp-area="" asp-controller="Home" asp-action="Privacy" class="btn santa-privacy-link">
+
+            Read privacy policy
+
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
+
+    </section>
+
+    <!-- Account deletion -->
+    <section class="santa-data-card santa-data-danger">
+
+        <div class="santa-danger-label">
+            <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+
+            Danger zone
+        </div>
+
+        <div class="santa-data-card-heading">
+
+            <div class="santa-data-icon santa-data-icon-danger">
+                <i class="bi bi-trash3" aria-hidden="true"></i>
+            </div>
+
+            <h3>Delete your account</h3>
+        </div>
+
+        <p class="santa-data-description">
+            Permanently remove your SecretSanta account.
+            This action cannot be undone.
+        </p>
+
+        <a id="delete" asp-page="DeletePersonalData" class="btn btn-outline-danger">
+
+            <i class="bi bi-trash3" aria-hidden="true"></i>
+
+            Delete my account
+        </a>
+
+    </section>
+
 </div>
 
 @section Scripts {

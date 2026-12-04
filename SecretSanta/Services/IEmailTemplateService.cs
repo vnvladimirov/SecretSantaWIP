@@ -15,7 +15,7 @@ namespace SecretSanta.Services
             string? recipientName,
             string eventName,
             DateTime eventDate,
-            decimal budget,
+            string formattedBudget,
             string organizerName,
             string invitationUrl);
     }
