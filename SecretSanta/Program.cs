@@ -24,15 +24,15 @@ public class Program
             options.UseSqlServer(connectionString));
         builder.Services.AddDatabaseDeveloperPageExceptionFilter();
         builder.Services.AddScoped<IDrawService, DrawService>();
-        builder.Services.AddScoped<IDrawService, DrawService>();
+
         builder.Services.AddScoped<
             IDrawNotificationService,
             DrawNotificationService>();
-        builder.Services.AddScoped<IProfilePictureService, ProfilePictureService>();
-        builder.Services.AddScoped<IProfilePictureService, ProfilePictureService>();
 
-
-
+        builder.Services.AddScoped<
+            IProfilePictureService,
+            ProfilePictureService>();
+            
         builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
         {
             options.SignIn.RequireConfirmedAccount = true;
