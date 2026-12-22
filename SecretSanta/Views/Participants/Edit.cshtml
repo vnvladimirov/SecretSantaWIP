@@ -2,6 +2,7 @@
 
 @{
     ViewData["Title"] = "Edit";
+    var exclusionOptions = (MultiSelectList)ViewBag.ExclusionOptions;
 }
 
 <h1>Edit Participant</h1>
@@ -23,13 +24,32 @@
         <span asp-validation-for="Email" class="text-danger"></span>
     </div>
 
-    <div class="mb-3">
-        <label asp-for="PartnerId" class="form-label"></label>
-        <select asp-for="PartnerId" asp-items="ViewBag.Partner" class="form-select">
-            <option value="">-- No partner --</option>
-        </select>
-        <span asp-validation-for="PartnerId" class="text-danger"></span>
-    </div>
+    <fieldset class="mb-3">
+        <legend class="form-label fs-6">Can't exchange gifts with</legend>
+
+        @if (!exclusionOptions.Any())
+        {
+            <p class="form-text">Add more participants to this event to set restrictions.</p>
+        }
+        else
+        {
+            <p class="form-text mt-0">
+                Applies both ways: they won't give to or receive from each other.
+                Changes affect the next draw, not one already completed.
+            </p>
+
+            @foreach (var option in exclusionOptions)
+            {
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="excludedIds"
+                           id="excluded-@option.Value" value="@option.Value" checked="@option.Selected" />
+                    <label class="form-check-label" for="excluded-@option.Value">@option.Text</label>
+                </div>
+            }
+        }
+
+        @Html.ValidationMessage("excludedIds", new { @class = "text-danger" })
+    </fieldset>
 
     <button type="submit" class="btn btn-primary">Save changes</button>
     <a asp-controller="Events" asp-action="Details" asp-route-id="@Model.EventId" class="btn btn-secondary">Cancel</a>

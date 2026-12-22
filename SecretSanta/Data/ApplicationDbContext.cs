@@ -12,6 +12,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<Assignment> Assignments { get; set; } = null!;
     public DbSet<WishlistItem> WishlistItems { get; set; } = null!;
     public DbSet<ParticipantInvitation> ParticipantInvitations { get; set; } = null!;
+    public DbSet<ParticipantExclusion> ParticipantExclusions { get; set; } = null!;
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -23,11 +24,29 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
         .HasForeignKey(e => e.CreatorId)
         .OnDelete(DeleteBehavior.Restrict);
 
-        builder.Entity<Participant>()
-        .HasOne(p => p.Partner)
-        .WithMany()
-        .HasForeignKey(p => p.PartnerId)
-        .OnDelete(DeleteBehavior.Restrict);
+        builder.Entity<ParticipantExclusion>(exclusion =>
+        {
+            exclusion.HasKey(x => new { x.FirstParticipantId, x.SecondParticipantId });
+
+            exclusion.ToTable(t => t.HasCheckConstraint(
+                "CK_ParticipantExclusions_Order",
+                "[FirstParticipantId] < [SecondParticipantId]"));
+
+            exclusion.HasOne(x => x.Event)
+                .WithMany()
+                .HasForeignKey(x => x.EventId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            exclusion.HasOne(x => x.FirstParticipant)
+                .WithMany()
+                .HasForeignKey(x => x.FirstParticipantId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            exclusion.HasOne(x => x.SecondParticipant)
+                .WithMany()
+                .HasForeignKey(x => x.SecondParticipantId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
 
         builder.Entity<Participant>()
         .HasIndex(p => new { p.EventId, p.Email })

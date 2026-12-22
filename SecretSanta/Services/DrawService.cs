@@ -35,13 +35,17 @@ public class DrawService : IDrawService
 
         var round = previous.Count == 0 ? 1 : previous.Max(a => a.Round) + 1;
 
-        var forbidden = ForbiddenPairs(drawEvent.Participants, previous);
+        var exclusions = await _context.ParticipantExclusions
+        .Where(x => x.EventId == eventId)
+        .ToListAsync();
+
+        var forbidden = ForbiddenPairs(exclusions, previous);
         var givers = drawEvent.Participants.Select(p => p.Id).ToArray();
 
         var receivers = FindValidPairing(givers, forbidden);
         if (receivers == null)
         {
-            return new DrawResult(false, "No valid draw is possible with the current couples and previous rounds!");
+            return new DrawResult(false, "No valid draw is possible with the current gift restrictions and previous rounds!");
         }
 
         for (int i = 0; i < givers.Length; i++)
@@ -69,17 +73,14 @@ public class DrawService : IDrawService
     }
 
 
-    private static HashSet<(int, int)> ForbiddenPairs(IEnumerable<Participant> participants, IEnumerable<Assignment> previous)
+    private static HashSet<(int, int)> ForbiddenPairs(IEnumerable<ParticipantExclusion> exclusions, IEnumerable<Assignment> previous)
     {
         var forbidden = new HashSet<(int, int)>();
 
-        foreach (var p in participants)
+        foreach (var x in exclusions)
         {
-            if (p.PartnerId != null)
-            {
-                forbidden.Add((p.Id, p.PartnerId.Value));
-                forbidden.Add((p.PartnerId.Value, p.Id));
-            }
+            forbidden.Add((x.FirstParticipantId, x.SecondParticipantId));
+            forbidden.Add((x.SecondParticipantId, x.FirstParticipantId));
         }
 
         foreach (var a in previous)
@@ -113,6 +114,63 @@ public class DrawService : IDrawService
                 return receivers;
             }
         }
-        return null;
+
+        // With many restrictions, random shuffles can miss a valid draw,
+        // so search for one systematically before giving up.
+        return FindPairingBySearch(givers, forbidden);
+    }
+
+    // Finds a complete pairing whenever one exists (bipartite matching with
+    // augmenting paths). The order is shuffled so the result stays random.
+    private static int[]? FindPairingBySearch(int[] givers, HashSet<(int, int)> forbidden)
+    {
+        var count = givers.Length;
+        var giverOrder = Enumerable.Range(0, count).ToArray();
+        var receiverOrder = Enumerable.Range(0, count).ToArray();
+        Random.Shared.Shuffle(giverOrder);
+        Random.Shared.Shuffle(receiverOrder);
+
+        // giverOf[r] is the index of the giver currently matched to receiver r.
+        var giverOf = new int[count];
+        Array.Fill(giverOf, -1);
+
+        bool TryAssign(int giver, bool[] visited)
+        {
+            foreach (var receiver in receiverOrder)
+            {
+                if (visited[receiver]
+                    || giver == receiver
+                    || forbidden.Contains((givers[giver], givers[receiver])))
+                {
+                    continue;
+                }
+
+                visited[receiver] = true;
+
+                if (giverOf[receiver] == -1 || TryAssign(giverOf[receiver], visited))
+                {
+                    giverOf[receiver] = giver;
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        foreach (var giver in giverOrder)
+        {
+            if (!TryAssign(giver, new bool[count]))
+            {
+                return null;
+            }
+        }
+
+        var receivers = new int[count];
+        for (int receiver = 0; receiver < count; receiver++)
+        {
+            receivers[giverOf[receiver]] = givers[receiver];
+        }
+
+        return receivers;
     }
 }

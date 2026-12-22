@@ -9,7 +9,7 @@ We are excited to announce the first official release of SecretSanta, a modern w
 - Create, edit and manage Secret Santa events.
 - Configure celebration dates, participant requirements and gift budgets.
 - Automatically generate randomized Secret Santa assignments.
-- Prevent partners from drawing each other.
+- Prevent selected participants from drawing each other.
 - Generate new assignments when a valid redraw is possible.
 - Create and manage personal gift wishlists.
 - Access participant dashboards through private invitation links without requiring an account.
