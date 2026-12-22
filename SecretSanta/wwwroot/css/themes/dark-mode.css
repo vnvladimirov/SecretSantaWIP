@@ -309,8 +309,9 @@
     --bs-btn-hover-border-color: var(--santa-border-hover);
 }
 
-/* Bootstrap muted text */
-:root[data-mode="dark"] .text-muted {
+/* Bootstrap muted and helper text */
+:root[data-mode="dark"] .text-muted,
+:root[data-mode="dark"] .form-text {
     color: var(--santa-muted) !important;
 }
 

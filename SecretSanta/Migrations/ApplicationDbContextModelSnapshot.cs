@@ -348,17 +348,35 @@ namespace SecretSanta.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<int?>("PartnerId")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
-
-                    b.HasIndex("PartnerId");
 
                     b.HasIndex("EventId", "Email")
                         .IsUnique();
 
                     b.ToTable("Participants");
+                });
+
+            modelBuilder.Entity("SecretSanta.Models.ParticipantExclusion", b =>
+                {
+                    b.Property<int>("FirstParticipantId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SecondParticipantId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("EventId")
+                        .HasColumnType("int");
+
+                    b.HasKey("FirstParticipantId", "SecondParticipantId");
+
+                    b.HasIndex("EventId");
+
+                    b.HasIndex("SecondParticipantId");
+
+                    b.ToTable("ParticipantExclusions", t =>
+                        {
+                            t.HasCheckConstraint("CK_ParticipantExclusions_Order", "[FirstParticipantId] < [SecondParticipantId]");
+                        });
                 });
 
             modelBuilder.Entity("SecretSanta.Models.ParticipantInvitation", b =>
@@ -520,14 +538,34 @@ namespace SecretSanta.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("SecretSanta.Models.Participant", "Partner")
+                    b.Navigation("Event");
+                });
+
+            modelBuilder.Entity("SecretSanta.Models.ParticipantExclusion", b =>
+                {
+                    b.HasOne("SecretSanta.Models.Event", "Event")
                         .WithMany()
-                        .HasForeignKey("PartnerId")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .HasForeignKey("EventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("SecretSanta.Models.Participant", "FirstParticipant")
+                        .WithMany()
+                        .HasForeignKey("FirstParticipantId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("SecretSanta.Models.Participant", "SecondParticipant")
+                        .WithMany()
+                        .HasForeignKey("SecondParticipantId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
 
                     b.Navigation("Event");
 
-                    b.Navigation("Partner");
+                    b.Navigation("FirstParticipant");
+
+                    b.Navigation("SecondParticipant");
                 });
 
             modelBuilder.Entity("SecretSanta.Models.ParticipantInvitation", b =>

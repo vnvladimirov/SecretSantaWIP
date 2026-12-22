@@ -31,14 +31,28 @@ public class ParticipantsController : Controller
             p.Event.CreatorId == CurrentUserId);
     }
 
-    private async Task LoadPartnerAsync(Participant participant)
+    private Task<List<ParticipantExclusion>> GetExclusionsAsync(int participantId)
     {
-        var candidates = await _context.Participants
-        .Where(p => p.EventId == participant.EventId && p.Id != participant.Id && (p.PartnerId == null || p.PartnerId == participant.Id))
-        .OrderBy(p => p.Name)
-        .ToListAsync();
+        return _context.ParticipantExclusions
+            .Where(x =>
+                x.FirstParticipantId == participantId ||
+                x.SecondParticipantId == participantId)
+            .ToListAsync();
+    }
 
-        ViewBag.Partner = new SelectList(candidates, "Id", "Name", participant.PartnerId);
+    private async Task LoadExclusionOptionsAsync(
+        int eventId,
+        int participantId,
+        IEnumerable<int> selectedIds)
+    {
+        var others = await _context.Participants
+            .AsNoTracking()
+            .Where(p => p.EventId == eventId && p.Id != participantId)
+            .OrderBy(p => p.Name)
+            .ToListAsync();
+
+        ViewBag.ExclusionOptions = new MultiSelectList(
+            others, "Id", "Name", selectedIds);
     }
 
     public ParticipantsController(ApplicationDbContext context)
@@ -106,7 +120,13 @@ public class ParticipantsController : Controller
             return NotFound();
         }
 
-        await LoadPartnerAsync(participant);
+        var exclusions = await GetExclusionsAsync(participant.Id);
+
+        await LoadExclusionOptionsAsync(
+            participant.EventId,
+            participant.Id,
+            exclusions.Select(x => x.OtherParticipantId(participant.Id)));
+
         return View(participant);
 
     }
@@ -115,7 +135,8 @@ public class ParticipantsController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(
         int id,
-        [Bind("Id,Name,Email,EventId,PartnerId")] Participant model)
+        [Bind("Id,Name,Email,EventId")] Participant model,
+        int[] excludedIds)
     {
         var participant = await _context.Participants.FindAsync(id);
 
@@ -143,54 +164,43 @@ public class ParticipantsController : Controller
                 "This email is already registered for this event!");
         }
 
-        Participant? newPartner = null;
+        var selectedIds = excludedIds.ToHashSet();
 
-        if (model.PartnerId != null)
+        var validCount = await _context.Participants.CountAsync(p =>
+            selectedIds.Contains(p.Id) &&
+            p.EventId == participant.EventId &&
+            p.Id != id);
+
+        if (validCount != selectedIds.Count)
         {
-            newPartner = await _context.Participants
-                .FindAsync(model.PartnerId);
-
-            if (newPartner == null
-                || newPartner.EventId != participant.EventId
-                || newPartner.Id == id
-                || (newPartner.PartnerId != null
-                    && newPartner.PartnerId != id))
-            {
-                ModelState.AddModelError(
-                    nameof(model.PartnerId),
-                    "Please choose a valid partner.");
-            }
+            ModelState.AddModelError(
+                nameof(excludedIds),
+                "Please choose only other participants from this event.");
         }
 
         if (!ModelState.IsValid)
         {
             model.EventId = participant.EventId;
 
-            await LoadPartnerAsync(model);
+            await LoadExclusionOptionsAsync(
+                participant.EventId, id, selectedIds);
 
             return View(model);
         }
 
-        if (participant.PartnerId != null
-            && participant.PartnerId != model.PartnerId)
-        {
-            var oldPartner = await _context.Participants
-                .FindAsync(participant.PartnerId);
-
-            if (oldPartner != null)
-            {
-                oldPartner.PartnerId = null;
-            }
-        }
-
         participant.Name = model.Name;
         participant.Email = model.Email;
-        participant.PartnerId = model.PartnerId;
 
-        if (newPartner != null)
-        {
-            newPartner.PartnerId = participant.Id;
-        }
+        var existing = await GetExclusionsAsync(id);
+
+        _context.ParticipantExclusions.RemoveRange(
+            existing.Where(x => !selectedIds.Contains(x.OtherParticipantId(id))));
+
+        var existingIds = existing.Select(x => x.OtherParticipantId(id));
+
+        _context.ParticipantExclusions.AddRange(
+            selectedIds.Except(existingIds).Select(otherId =>
+                ParticipantExclusion.Create(participant.EventId, id, otherId)));
 
         await _context.SaveChangesAsync();
 
@@ -238,19 +248,13 @@ public class ParticipantsController : Controller
 
         var eventId = participant.EventId;
 
-        var partners = await _context.Participants
-        .Where(p => p.PartnerId == id)
-        .ToListAsync();
-
-        foreach (var partner in partners)
-        {
-            partner.PartnerId = null;
-        }
+        var exclusions = await GetExclusionsAsync(id);
 
         var assignments = await _context.Assignments
         .Where(a => a.GiverId == id || a.ReceiverId == id)
         .ToListAsync();
 
+        _context.ParticipantExclusions.RemoveRange(exclusions);
         _context.Assignments.RemoveRange(assignments);
         _context.Participants.Remove(participant);
         await _context.SaveChangesAsync();

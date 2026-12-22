@@ -45,12 +45,11 @@ public static class DbSeeder
         context.SaveChanges();
 
 
-        var coupledPeople = party.Participants.ToList();
+        var people = party.Participants.ToList();
 
-        coupledPeople[0].PartnerId = coupledPeople[1].Id;
-        coupledPeople[1].PartnerId = coupledPeople[0].Id;
-        coupledPeople[2].PartnerId = coupledPeople[4].Id;
-        coupledPeople[4].PartnerId = coupledPeople[2].Id;
+        context.ParticipantExclusions.AddRange(
+            ParticipantExclusion.Create(party.Id, people[0].Id, people[1].Id),
+            ParticipantExclusion.Create(party.Id, people[2].Id, people[4].Id));
 
         context.SaveChanges();
     }
